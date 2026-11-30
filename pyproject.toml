@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "motor-video-fisica"
+version = "0.1.0"
+description = "Videos cortos (9:16) de problemas de física con Manim, narración y subtítulos, a partir de un guion YAML."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "David Aguayo Vera" },
+    { name = "Gladys Farias" },
+]
+keywords = ["física", "manim", "educación", "videos", "problemas resueltos"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Spanish",
+    "Topic :: Education",
+    "Topic :: Multimedia :: Video",
+]
+dependencies = [
+    "manim>=0.19",        # Manim Community; codifica con PyAV (no hace falta ffmpeg)
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "edge-tts>=6.1",      # narración en línea, queda en caché
+    "num2words>=0.5",     # números escritos con palabras para la voz
+]
+
+[project.scripts]
+motor-video-fisica = "motor_video_fisica.cli:main"
+
+[tool.setuptools]
+packages = ["motor_video_fisica", "motor_video_fisica.sistemas"]
+
+[tool.setuptools.package-data]
+motor_video_fisica = ["pronunciacion.yaml"]

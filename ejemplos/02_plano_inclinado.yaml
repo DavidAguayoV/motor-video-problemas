@@ -1,0 +1,86 @@
+# Ejemplo 2 — Plano inclinado con fricción. Ejes inclinados, la masa se cancela.
+# Condición de deslizamiento: tan 25,0° = 0,466 > 0,180 = mu_k.
+# Orden CLARO (sin nombrar las letras): enunciado+fichas = C y L; pasos = A (+ despeje);
+# sustitución = R; resultado = O.
+
+id: ej02_plano_inclinado
+nivel: FÍSICA 1
+color: verde
+tema: Dinámica · Plano inclinado
+titulo: ¿Con qué aceleración baja?
+
+enunciado: |
+  Una caja de $m = [[m]]$ se suelta en una rampa \textbf{rugosa} de
+  $\theta = [[theta]]$, con $\mu_k = [[muk]]$. ¿Con qué aceleración baja?
+voz_enunciado: >
+  ¿Con qué aceleración baja? Una caja de [[m]] se suelta en una rampa rugosa de
+  [[theta]], con coeficiente de fricción cinética [[muk]].
+
+datos:
+  m:     {valor: "4,00", unidad: kg}
+  theta: {valor: "25,0", unidad: "°", tex: '\theta'}
+  muk:   {valor: "0,180", tex: '\mu_k', rol: friccion}
+  g:     {valor: "9,80", unidad: m/s^2}
+
+resultados:
+  a:  {expr: g*(sen(theta) - muk*cos(theta)), unidad: m/s^2, rol: acel}
+  a0: {expr: g*sen(theta), unidad: m/s^2, tex: a_0, incognita: false}
+
+chips: [m, theta, muk, a]      # 4 fichas = 1 fila: más alto para la escena
+
+sistema:
+  tipo: plano_inclinado
+  angulo: theta
+  masa: m
+  aceleracion: a
+  superficie: rugosa
+  fantasma: {aceleracion: a0, etiqueta: sin fricción}
+  largo_flechas: 1.1           # flechas más cortas: la escena del plano es baja
+  fuerzas:
+    - {id: peso, rol: peso,     dir: abajo,        mag: m*g,                tex: 'm\vec g', origen: borde}
+    - {id: N,    rol: normal,   dir: normal_plano, mag: m*g*cos(theta),     tex: '\vec N', lado_etiqueta: izquierda}
+    - {id: f,    rol: friccion, dir: sube_plano,   mag: muk*m*g*cos(theta), tex: '\vec f_k', lado_etiqueta: arriba}
+    - {id: par,  rol: peso,     dir: baja_plano,   mag: m*g*sen(theta),     tex: 'W_{\parallel}', componente: true, lado_etiqueta: abajo}
+    - {id: perp, rol: peso,     dir: contra_plano, mag: m*g*cos(theta),     tex: 'W_{\perp}', componente: true}
+
+pasos:
+  - titulo: Diagrama de cuerpo libre
+    eq: '\sum \vec F = \col{normal}{\vec N} + \col{peso}{m\vec g} + \col{friccion}{\vec f_k} = m\,\col{acel}{\vec a}'
+    sistema: [{fuerzas: [peso], al_decir: peso}, {fuerzas: [N], al_decir: normal},
+              {fuerzas: [f], al_decir: fricción}]
+    voz: >
+      Tres fuerzas: el peso, la normal y la fricción, que apunta hacia arriba del
+      plano porque la caja baja.
+
+  - titulo: 'Eje perpendicular: la normal'
+    eq: '\col{normal}{N} = \col{peso}{mg\cos\theta}'
+    sistema: [ejes, {atenuar: [peso]}, {fuerzas: [par, perp]},
+              {resaltar: [perp], al_decir: perpendicular}]
+    voz: >
+      Con ejes inclinados, en el eje perpendicular no hay aceleración: la normal
+      iguala a eme ge por el coseno del ángulo.
+
+  - titulo: 'Eje del plano: segunda ley'
+    eq: '\col{peso}{mg\sen\theta} - \mu_k\,mg\cos\theta = m\,\col{acel}{a}'
+    sistema: [{ocultar: [perp]}, {resaltar: [par, f], al_decir: plano}]
+    voz: >
+      En el eje del plano, la componente del peso menos la fricción es masa por
+      aceleración.
+
+  - titulo: La masa se cancela
+    eq: '\col{acel}{a} = g\,(\sen\theta - \mu_k\cos\theta)'
+    sistema: [{ocultar: [par]}, {restaurar: [peso]}, {mover: null, al_decir: cancela}]
+    voz: >
+      La masa se cancela: la aceleración es ge por el seno del ángulo menos mu ka
+      por el coseno.
+
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: '\col{acel}{a} = [[g:n]]\,\big(\sen [[theta]] - [[muk:n]]\cos [[theta]]\big)'
+  voz: Reemplazamos los datos.
+
+resultado:
+  eq: '\col{acel}{a} = [[a]]'
+  voz: >
+    Baja con [[a]], sea cual sea su masa. Sin fricción serían [[a0]]: el bloque
+    translúcido llega primero.

@@ -1,0 +1,98 @@
+# =============================================================================
+# PLANTILLA — un video corto (9:16, ~50 s) con la estructura fija, por etapas CLARO
+# =============================================================================
+# CLARO: Comprender, Listar, Analizar, Resolver, Observar (método de Leonardo J. Parada).
+# El video sigue ese orden sin nombrar las letras:
+#
+#   Etapa       Dónde va en este archivo           Qué se ve en el video
+#   ---------   --------------------------------   ------------------------------------------
+#   Comprender  titulo + enunciado + voz_enunciado  la pregunta-gancho y el sistema animado
+#   Listar      datos + resultados + chips          las fichas de arriba; la incógnita con «?»
+#   Analizar    pasos (simbólicos)                  la ley que vale y por qué, en símbolos
+#   Resolver    último paso (despeje) + sustitucion  el despeje con letras y luego los números
+#   Observar    resultado (voz)                     el número y lo que dice del sistema
+#
+# Reglas que conviene respetar:
+#   * Números SOLO en 'sustitucion'. En los pasos, todo en símbolos.
+#   * Los resultados se CALCULAN con 'expr'; nunca se escribe un número a mano.
+#     En los textos, [[clave]] se reemplaza por el valor con su unidad; [[clave:n]], sin unidad.
+#   * La 'voz' se escribe como se pronuncia, sin LaTeX ("mu ka", "eme por ge").
+#   * ~150 palabras de voz en total dan ~50 s de video.
+#   * El título es una pregunta que el espectador pueda apostar, no la respuesta.
+#
+# Esta plantilla es válida tal cual: renderízala con
+#   motor-video-fisica plantillas/plantilla_claro.yaml --calidad borrador
+# y luego cámbiala por tu problema.
+# =============================================================================
+
+id: mi_problema                 # nombre del .mp4
+nivel: MI CURSO                 # etiqueta de arriba a la izquierda (opcional)
+color: azul                     # azul, rojo, ambar, verde, violeta, turquesa, gris, lila
+                                #   o a medida: {fondo: "#2B1838", acento: "#D9A6F2"}
+firma: ""                       # marca de agua opcional, p. ej. "@micuenta"
+tema: Dinámica · Segunda ley    # rótulo chico de arriba
+
+# --- COMPRENDER ---------------------------------------------------------------
+titulo: ¿Cuánto acelera?        # la pregunta, en una línea
+enunciado: |
+  Un bloque de $m = [[m]]$ se empuja con $F = [[F]]$ sobre un piso \textbf{sin fricción}.
+  ¿Con qué aceleración se mueve?
+voz_enunciado: >
+  ¿Cuánto acelera? Un bloque de [[m]] se empuja con [[F]] sobre un piso sin fricción.
+
+# --- LISTAR -------------------------------------------------------------------
+datos:                          # las cifras significativas salen del texto: "2,50" -> 3
+  m: {valor: "2,50", unidad: kg}
+  F: {valor: "12,0", unidad: N, rol: aplicada}
+  g: {valor: "9,80", unidad: m/s^2}
+
+resultados:
+  a: {expr: F/m, unidad: m/s^2, rol: acel}     # la incógnita (incognita: true por defecto)
+
+chips: [m, F, g, a]               # todas las fichas: datos y la incógnita (hasta 8)
+
+sistema:                        # el sistema físico animado (ver README: tipos disponibles)
+  tipo: bloque_horizontal
+  masa: m
+  aceleracion: a
+  fuerzas:
+    - {id: F,    rol: aplicada, dir: derecha, mag: F,      tex: '\vec F'}
+    - {id: peso, rol: peso,     dir: abajo,   mag: m*g,    tex: 'm\vec g', origen: borde}
+    - {id: N,    rol: normal,   dir: arriba,  mag: m*g,    tex: '\vec N'}
+  enunciado: [{fuerzas: [F], al_decir: empuja}]   # acción que se dispara al decir "empuja"
+
+# --- ANALIZAR -----------------------------------------------------------------
+pasos:
+  - titulo: Diagrama de cuerpo libre
+    eq: '\sum \vec F = \col{aplicada}{\vec F} + \col{normal}{\vec N} + \col{peso}{m\vec g} = m\,\col{acel}{\vec a}'
+    sistema: [{fuerzas: [peso], al_decir: peso}, {fuerzas: [N], al_decir: normal}]
+    voz: >
+      Sobre el bloque actúan el empuje, el peso y la normal. Vale la segunda ley
+      de Newton.
+
+  - titulo: 'Eje x: segunda ley'
+    eq: '\col{aplicada}{F} = m\,\col{acel}{a}'
+    sistema: [ejes, {atenuar: [peso, N], al_decir: vertical}]
+    voz: >
+      En el eje vertical, la normal y el peso se cancelan. En el horizontal, solo
+      queda el empuje.
+
+  # --- RESOLVER (con letras) --------------------------------------------------
+  - titulo: Despejamos
+    eq: '\col{acel}{a} = \dfrac{\col{aplicada}{F}}{m}'
+    sistema: [{mover: null, al_decir: acelera}]
+    voz: >
+      Despejando, el bloque acelera con efe sobre eme.
+
+# --- RESOLVER (con números) ---------------------------------------------------
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: '\col{acel}{a} = \dfrac{[[F:n]]}{[[m:n]]}'
+  voz: Reemplazamos los datos.
+
+# --- OBSERVAR -----------------------------------------------------------------
+resultado:
+  eq: '\col{acel}{a} = [[a]]'
+  voz: >
+    La aceleración es [[a]]. Si la masa fuera el doble, la aceleración sería la
+    mitad: la relación es inversa.

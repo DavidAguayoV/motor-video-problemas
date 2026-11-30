@@ -1,0 +1,91 @@
+# Ejemplo 1 — Segunda ley con fricción cinética (bloque sobre una superficie horizontal).
+# Estructura fija del video, en el orden del método CLARO (las letras no se dicen en el video):
+#   enunciado + fichas  -> Comprender y Listar
+#   pasos simbólicos    -> Analizar (y el despeje con letras, que abre el Resolver)
+#   sustitución         -> Resolver con números (la única ecuación con números)
+#   resultado           -> Observar (lo dice la voz)
+
+id: ej01_bloque_friccion
+nivel: FÍSICA 1
+color: azul
+tema: Dinámica · Fricción cinética
+titulo: ¿Cuánto le quita la fricción?
+
+# --- Comprender: la pregunta y la situación ------------------------------------
+enunciado: |
+  Un bloque de $m = [[m]]$ se empuja con $F = [[F]]$ sobre un piso
+  \textbf{con fricción}, $\mu_k = [[muk]]$. ¿Con qué aceleración se mueve?
+voz_enunciado: >
+  ¿Cuánto le quita la fricción? Un bloque de [[m]] se empuja con [[F]] sobre un
+  piso con fricción, de coeficiente cinético [[muk]]. ¿Con qué aceleración se mueve?
+
+# --- Listar: datos con unidad y la incógnita (las fichas de arriba) -----------
+datos:
+  m:   {valor: "2,50", unidad: kg}
+  F:   {valor: "12,0", unidad: N, rol: aplicada}
+  muk: {valor: "0,200", tex: '\mu_k', rol: friccion}
+  g:   {valor: "9,80", unidad: m/s^2}
+
+resultados:                  # se CALCULAN: nunca se escribe un número a mano
+  a:   {expr: (F - muk*m*g)/m, unidad: m/s^2, rol: acel}
+  a0:  {expr: F/m, unidad: m/s^2, tex: a_0, incognita: false}
+  pct: {expr: 100*a/a0, cifras: 2, incognita: false}
+
+chips: [m, F, muk, a]          # 4 fichas = 1 fila: más alto para la escena
+
+sistema:
+  tipo: bloque_horizontal
+  masa: m
+  aceleracion: a
+  superficie: rugosa
+  fantasma: {aceleracion: a0, etiqueta: sin fricción}
+  fuerzas:
+    - {id: F,    rol: aplicada, dir: derecha,   mag: F,       tex: '\vec F'}
+    - {id: f,    rol: friccion, dir: izquierda, mag: muk*m*g, tex: '\vec f_k'}
+    - {id: peso, rol: peso,     dir: abajo,     mag: m*g,     tex: 'm\vec g', origen: borde}
+    - {id: N,    rol: normal,   dir: arriba,    mag: m*g,     tex: '\vec N'}
+  enunciado: [{fuerzas: [F], al_decir: empuja}]
+
+# --- Analizar: qué ley vale y por qué, en símbolos ----------------------------
+pasos:
+  - titulo: Diagrama de cuerpo libre
+    eq: '\sum \vec F = \col{normal}{\vec N} + \col{peso}{m\vec g} + \col{aplicada}{\vec F} + \col{friccion}{\vec f_k} = m\,\col{acel}{\vec a}'
+    sistema: [{fuerzas: [peso], al_decir: peso}, {fuerzas: [N], al_decir: normal},
+              {fuerzas: [f], al_decir: fricción}]
+    voz: >
+      Cuatro fuerzas: el peso, la normal, el empuje y la fricción cinética, que
+      se opone al movimiento.
+
+  - titulo: 'Eje y: la normal'
+    eq: '\col{normal}{N} = \col{peso}{mg} \;\Rightarrow\; \col{friccion}{f_k} = \mu_k\,\col{peso}{mg}'
+    sistema: [ejes, {resaltar: [N, peso], al_decir: equilibra}]
+    voz: >
+      En el eje vertical no hay aceleración: la normal equilibra al peso, así que
+      la fricción vale mu ka por eme por ge.
+
+  - titulo: 'Eje x: segunda ley'
+    eq: '\col{aplicada}{F} - \mu_k m g = m\,\col{acel}{a}'
+    sistema: [{atenuar: [peso, N]}, {resaltar: [F, f], al_decir: horizontal}]
+    voz: >
+      En el eje horizontal, el empuje menos la fricción es la masa por la aceleración.
+
+  # Resolver con letras: el despeje, todavía sin números
+  - titulo: Despejamos la aceleración
+    eq: '\col{acel}{a} = \dfrac{\col{aplicada}{F}}{m} - \mu_k g'
+    sistema: [{mover: null, al_decir: translúcido}]
+    voz: >
+      Despejando, es la aceleración sin fricción menos mu ka por ge. El bloque
+      translúcido va sin fricción: mira cómo se adelanta.
+
+# --- Resolver con números: la única ecuación con números ----------------------
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: '\col{acel}{a} = \dfrac{[[F:n]]}{[[m:n]]} - [[muk:n]]\cdot[[g:n]]'
+  voz: Reemplazamos los datos.
+
+# --- Observar: el resultado y lo que dice --------------------------------------
+resultado:
+  eq: '\col{acel}{a} = [[a]]'
+  voz: >
+    La aceleración es [[a]]. Sin fricción sería [[a0]]: la fricción la deja en un
+    [[pct:n]] por ciento, y ese descuento no depende de cuánto empujes.

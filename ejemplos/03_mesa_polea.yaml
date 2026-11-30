@@ -1,0 +1,82 @@
+# Ejemplo 3 — Bloque sobre una mesa con fricción, unido por una polea ideal a un bloque colgante.
+# Orden CLARO (sin nombrar las letras): enunciado+fichas = C y L; pasos = A (+ despeje);
+# sustitución = R; resultado = O.
+
+id: ej03_mesa_polea
+nivel: FÍSICA 1
+color: ambar
+tema: Dinámica · Poleas
+titulo: ¿Cuánto tira la cuerda?
+
+enunciado: |
+  Un bloque $m_1 = [[m1]]$ sobre una mesa con $\mu_k = [[muk]]$ está unido por una
+  polea a un bloque colgante $m_2 = [[m2]]$. ¿Aceleración y tensión?
+voz_enunciado: >
+  ¿Cuánto tira la cuerda? Un bloque de [[m1]] sobre una mesa con fricción [[muk]]
+  está unido por una polea a un bloque colgante de [[m2]].
+
+datos:
+  m1:  {valor: "4,00", unidad: kg, tex: m_1}
+  m2:  {valor: "2,00", unidad: kg, tex: m_2}
+  muk: {valor: "0,250", tex: '\mu_k', rol: friccion}
+  g:   {valor: "9,80", unidad: m/s^2}
+
+resultados:
+  a:  {expr: (m2 - muk*m1)*g/(m1 + m2), unidad: m/s^2, rol: acel}
+  T:  {expr: m2*(g - a), unidad: N, rol: tension}
+  W2: {expr: m2*g, unidad: N, tex: 'm_2 g', incognita: false}
+
+chips: [m1, m2, muk, g, a, T]
+
+sistema:
+  tipo: mesa_polea
+  masas: [m1, m2]
+  aceleracion: a
+  superficie: rugosa
+  fuerzas:
+    - {id: peso1, cuerpo: m1, rol: peso,     dir: abajo,     mag: m1*g,     tex: 'm_1\vec g', lado_etiqueta: izquierda, origen: borde}
+    - {id: N,     cuerpo: m1, rol: normal,   dir: arriba,    mag: m1*g,     tex: '\vec N'}
+    - {id: T1,    cuerpo: m1, rol: tension,  dir: derecha,   mag: T,        tex: '\vec T'}
+    - {id: f,     cuerpo: m1, rol: friccion, dir: izquierda, mag: muk*m1*g, tex: '\vec f_k'}
+    - {id: T2,    cuerpo: m2, rol: tension,  dir: arriba,    mag: T,        tex: '\vec T'}
+    - {id: peso2, cuerpo: m2, rol: peso,     dir: abajo,     mag: m2*g,     tex: 'm_2\vec g', lado_etiqueta: izquierda, origen: borde}
+
+pasos:
+  - titulo: La fricción sobre el bloque 1
+    eq: '\col{normal}{N} = \col{peso}{m_1 g} \;\Rightarrow\; \col{friccion}{f_k} = \mu_k\,\col{peso}{m_1 g}'
+    sistema: [dcl, {resaltar: [N], al_decir: normal}, {resaltar: [f], al_decir: fricción}]
+    voz: >
+      En el bloque de la mesa, la normal equilibra al peso, así que la fricción es
+      mu ka por eme uno por ge.
+
+  - titulo: Segunda ley para cada bloque
+    eq: ['\col{tension}{T} - \mu_k m_1 g = m_1\,\col{acel}{a}',
+         'm_2 g - \col{tension}{T} = m_2\,\col{acel}{a}']
+    sistema: [{atenuar: [peso1, N]}, {resaltar: [T1, f], al_decir: mesa},
+              {resaltar: [peso2, T2], al_decir: colgante}]
+    voz: >
+      Segunda ley para cada bloque: en el de la mesa, la tensión menos la fricción;
+      en el colgante, su peso menos la tensión.
+
+  - titulo: 'Sumamos: la tensión se cancela'
+    eq: '\col{acel}{a} = \dfrac{m_2 - \mu_k m_1}{m_1 + m_2}\,g'
+    sistema: [{mover: null, al_decir: aceleración}]
+    voz: >
+      Al sumar, la tensión se cancela y queda la aceleración.
+
+  - titulo: La tensión, desde el colgante
+    eq: '\col{tension}{T} = m_2\,(g - \col{acel}{a})'
+    sistema: [{resaltar: [T2], al_decir: tensión}]
+    voz: >
+      Y la tensión sale del bloque colgante: eme dos por ge menos a.
+
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: '\col{acel}{a} = \dfrac{[[m2:n]] - [[muk:n]]\cdot[[m1:n]]}{[[m1:n]] + [[m2:n]]}\cdot[[g:n]]'
+  voz: Reemplazamos los datos en la aceleración y con ella sale la tensión.
+
+resultado:
+  eq: '\col{acel}{a} = [[a]] \qquad \col{tension}{T} = [[T]]'
+  voz: >
+    La aceleración es [[a]] y la tensión, [[T]]. Es menor que el peso del bloque
+    colgante, [[W2]]: por eso ese bloque baja acelerando.

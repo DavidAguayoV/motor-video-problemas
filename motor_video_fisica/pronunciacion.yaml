@@ -1,0 +1,383 @@
+# Cómo se dice cada cosa en la narración.
+#
+# El guion se escribe con notación física normal (v_0, μ_k, 9,8 m/s², F_N) y
+# normalizar_narracion.py lo convierte a español hablado antes de mandarlo
+# a edge-tts. Los subtítulos NO usan esta conversión: siguen mostrando los
+# símbolos.
+#
+# Para agregar algo basta una línea nueva en la tabla que corresponda. El orden
+# en que se resuelve cada cosa es:
+#
+#   frases  ->  variables  ->  unidades  ->  griegas  ->  letras + subindices
+#
+# Es decir: lo más específico gana. Si "F_N" está en 'variables', no se arma
+# desde 'letras' + 'subindices'.
+
+# --------------------------------------------------------------------------
+# Números
+# --------------------------------------------------------------------------
+numeros:
+  # auto   -> hasta 2 decimales se leen como número ("nueve coma ochenta y uno");
+  #           con 3 o más, dígito a dígito. Un decimal que parte en 0 siempre va
+  #           dígito a dígito ("nueve coma cero cinco").
+  # numero -> siempre como número.   digitos -> siempre dígito a dígito.
+  modo_decimales: auto
+  separador_decimal: coma
+  potencia: por diez a la            # 3×10^8  -> "tres por diez a la ocho"
+  potencia_negativa: por diez a la menos
+  uno_ante_unidad: un                # 1 m -> "un metro"  (no "uno metro")
+
+# --------------------------------------------------------------------------
+# Unidades. Se reconocen pegadas a un número (5 kg) y, si tienen más de una
+# letra o llevan "/", también sueltas ("en m/s²").
+# Las variantes se normalizan solas: m/s^2, m/s², m / s² son la misma clave.
+# --------------------------------------------------------------------------
+unidades:
+  m: metros
+  cm: centímetros
+  mm: milímetros
+  km: kilómetros
+  nm: nanómetros
+  m^2: metros cuadrados
+  cm^2: centímetros cuadrados
+  m^3: metros cúbicos
+  cm^3: centímetros cúbicos
+  L: litros
+  mL: mililitros
+  s: segundos
+  ms: milisegundos
+  min: minutos
+  h: horas
+  '\mu s': microsegundos
+  ns: nanosegundos
+  '\text{años}': años
+  '\text{años luz}': años luz
+  '\text{días}': días
+  m/s: metros por segundo
+  km/h: kilómetros por hora
+  km/s: kilómetros por segundo
+  cm/s: centímetros por segundo
+  cm/ms: centímetros por milisegundo
+  m/s^2: metros por segundo al cuadrado
+  cm/s^2: centímetros por segundo al cuadrado
+  mm/s^2: milímetros por segundo al cuadrado
+  kg: kilogramos
+  g: gramos
+  mg: miligramos
+  t: toneladas
+  u: unidades de masa atómica
+  N: newtons
+  kN: kilonewtons
+  MN: meganewtons
+  N/m: newtons por metro
+  kN/m: kilonewtons por metro
+  N·m: newtons metro
+  N·m^2/kg^2: newtons metro cuadrado por kilogramo cuadrado
+  J·s: joules segundo
+  m^2/s^2: metros cuadrados por segundo cuadrado
+  N/kg: newtons por kilogramo
+  kg·m/s: kilogramos metro por segundo
+  kg·m^2: kilogramos metro cuadrado
+  kg/m: kilogramos por metro
+  g/m: gramos por metro
+  rad/m: radianes por metro
+  J/m: joules por metro
+  mJ/m: milijoules por metro
+  mW: milliwatts
+  kg/m^3: kilogramos por metro cúbico
+  kg/s: kilogramos por segundo
+  J: joules
+  kJ: kilojoules
+  MJ: megajoules
+  cal: calorías
+  kcal: kilocalorías
+  eV: electronvolts
+  MeV: megaelectronvolts
+  W: watts
+  kW: kilowatts
+  MW: megawatts
+  W/m^2: watts por metro cuadrado
+  W/(m·K): watts por metro kelvin
+  Pa: pascales
+  kPa: kilopascales
+  MPa: megapascales
+  atm: atmósferas
+  bar: bares
+  mmHg: milímetros de mercurio
+  K: kelvin
+  °C: grados Celsius
+  °F: grados Fahrenheit
+  °: grados
+  rad: radianes
+  rad/s: radianes por segundo
+  rad/s^2: radianes por segundo al cuadrado
+  rev: revoluciones
+  rpm: revoluciones por minuto
+  rev/s: revoluciones por segundo
+  vueltas/s: vueltas por segundo
+  Hz: hertz
+  kHz: kilohertz
+  MHz: megahertz
+  dB: decibeles
+  mol: moles
+  J/kg: joules por kilogramo
+  MJ/kg: megajoules por kilogramo
+  MJ/L: megajoules por litro
+  kJ/kg: kilojoules por kilogramo
+  J/(kg·K): joules por kilogramo kelvin
+  J/(mol·K): joules por mol kelvin
+  J/K: joules por kelvin
+  1/°C: por grado Celsius
+  1/K: por kelvin
+  1/s: por segundo
+  A: amperes
+  V: volts
+  Ω: ohms
+  C: coulombs
+  T: teslas
+  Wb: webers
+  "%": por ciento
+
+# Cómo se dice la unidad cuando el número es 1 ("un metro por segundo").
+# Si no está aquí, se usa la forma plural.
+unidades_singular:
+  MJ/kg: megajoule por kilogramo
+  MJ/L: megajoule por litro
+  N/m: newton por metro
+  kN/m: kilonewton por metro
+  kg/m: kilogramo por metro
+  g/m: gramo por metro
+  rad/m: radián por metro
+  rad/s: radián por segundo
+  rev/s: revolución por segundo
+  vueltas/s: vuelta por segundo
+  ms: milisegundo
+  mW: milliwatt
+  mm/s^2: milímetro por segundo al cuadrado
+  cm/s: centímetro por segundo
+  cm/ms: centímetro por milisegundo
+  m: metro
+  cm: centímetro
+  mm: milímetro
+  km: kilómetro
+  m^2: metro cuadrado
+  m^3: metro cúbico
+  L: litro
+  s: segundo
+  min: minuto
+  h: hora
+  '\mu s': microsegundo
+  ns: nanosegundo
+  '\text{años}': año
+  '\text{años luz}': año luz
+  '\text{días}': día
+  m/s: metro por segundo
+  km/h: kilómetro por hora
+  km/s: kilómetro por segundo
+  m/s^2: metro por segundo al cuadrado
+  kg: kilogramo
+  g: gramo
+  t: tonelada
+  N: newton
+  kN: kilonewton
+  J: joule
+  kJ: kilojoule
+  W: watt
+  kW: kilowatt
+  Pa: pascal
+  kPa: kilopascal
+  atm: atmósfera
+  K: kelvin
+  °C: grado Celsius
+  °: grado
+  rad: radián
+  Hz: hertz
+  mol: mol
+  A: ampere
+  V: volt
+
+# --------------------------------------------------------------------------
+# Letras griegas
+# --------------------------------------------------------------------------
+griegas:
+  α: alfa
+  β: beta
+  γ: gamma
+  δ: delta
+  Δ: delta
+  ε: épsilon
+  ζ: dseta
+  η: eta
+  θ: theta
+  Θ: theta
+  ι: iota
+  κ: kappa
+  λ: lambda
+  Λ: lambda
+  μ: mu
+  ν: nu
+  ξ: xi
+  π: pi
+  Π: pi
+  ρ: rho
+  σ: sigma
+  Σ: sigma
+  τ: tau
+  υ: úpsilon
+  φ: fi
+  Φ: fi
+  χ: ji
+  ψ: psi
+  Ψ: psi
+  ω: omega
+  Ω: omega
+
+# --------------------------------------------------------------------------
+# Nombre en español de cada letra suelta ("la masa m" -> "la masa eme").
+# Minúscula y mayúscula se dicen igual: v y V son las dos "ve".
+# --------------------------------------------------------------------------
+letras:
+  a: a
+  b: be
+  c: ce
+  d: de
+  e: e
+  f: efe
+  g: ge
+  h: hache
+  i: i
+  j: jota
+  k: ka
+  l: ele
+  m: eme
+  n: ene
+  o: o
+  p: pe
+  q: cu
+  r: erre
+  s: ese
+  t: te
+  u: u
+  v: ve
+  w: doble ve
+  x: equis
+  y: ye
+  z: zeta
+
+# Letras que en español también son palabras: nunca se deletrean solas, porque
+# "y" casi siempre es la conjunción. Para deletrear una de estas en un caso
+# concreto, agregar la frase entera a la tabla 'frases' ("eje y": "eje ye").
+letras_que_son_palabras: [a, e, o, u, y]
+
+# --------------------------------------------------------------------------
+# Subíndices. Los dígitos y las letras sueltas salen de 'letras'; aquí van los
+# que se leen como palabra.
+# --------------------------------------------------------------------------
+subindices:
+  max: máximo
+  min: mínimo
+  tot: total
+  neta: neta
+  neto: neto
+  eq: equilibrio
+  cm: centro de masa
+  ext: externa
+  int: interna
+  ini: inicial
+  fin: final
+  med: media
+  rel: relativa
+  cin: cinética
+  pot: potencial
+
+# --------------------------------------------------------------------------
+# Variables completas. Gana sobre letra + subíndice: útil cuando deletrear no
+# dice nada ("efe ene" no se entiende; "fuerza normal" sí).
+# --------------------------------------------------------------------------
+variables:
+  F_N: fuerza normal
+  F_g: peso
+  F_neta: fuerza neta
+  f_k: fuerza de roce cinético
+  f_s: fuerza de roce estático
+  E_c: energía cinética
+  E_p: energía potencial
+  E_m: energía mecánica
+  W_neto: trabajo neto
+
+# --------------------------------------------------------------------------
+# Operadores y signos
+# --------------------------------------------------------------------------
+operadores:
+  "=": igual a
+  "≈": aproximadamente
+  "+": más
+  "-": menos
+  "±": más menos
+  "·": por
+  "*": por
+  "×": por
+  "/": dividido por
+  "√": raíz de
+  "<": menor que
+  ">": mayor que
+  "≤": menor o igual que
+  "≥": mayor o igual que
+  "%": por ciento
+
+# Exponentes. Lo que no esté aquí se dice "elevado a <lo que sea>".
+potencias:
+  "2": al cuadrado
+  "3": al cubo
+  "-1": elevado a menos uno
+  "-2": elevado a menos dos
+
+# --------------------------------------------------------------------------
+# Funciones: se dicen con "de" para que la frase quede natural.
+# --------------------------------------------------------------------------
+funciones:
+  sen: seno de
+  sin: seno de
+  cos: coseno de
+  tan: tangente de
+  cot: cotangente de
+  sec: secante de
+  csc: cosecante de
+  arcsen: arcoseno de
+  arccos: arcocoseno de
+  arctan: arcotangente de
+  ln: logaritmo natural de
+  log: logaritmo de
+  exp: exponencial de
+
+# --------------------------------------------------------------------------
+# Palabras que la voz dice mal. "niuton" sin tilde: por las reglas de
+# acentuación del español suena "NIU-ton".
+# --------------------------------------------------------------------------
+palabras:
+  newton: niuton
+  newtons: niutons
+  kilonewtons: kiloniutons
+  joule: yul
+  joules: yuls
+  kilojoules: kiloyuls
+  megajoules: megayuls
+  hertz: jerts
+  doppler: dópler
+  carnot: carnó
+  kepler: képler
+  fourier: furié
+  bernoulli: bernuli
+  coulomb: culom
+  coulombs: culoms
+  weber: véber
+  theta: teta          # la voz es-CL decía algo cercano a "zeta"
+
+# --------------------------------------------------------------------------
+# Frases completas: el último recurso, y el primero que se aplica. Sirve para
+# arreglar un caso puntual sin tocar ninguna otra tabla.
+# --------------------------------------------------------------------------
+frases:
+  eje x: eje equis
+  eje y: eje ye
+  eje z: eje zeta

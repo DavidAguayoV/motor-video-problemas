@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.env
+.env.*
+
+# Salidas de Manim y del motor
+media/
+videos/
+*.mp4
+*.mp3
+*.srt
+*.resumen.json
+*.log
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+.dropbox
