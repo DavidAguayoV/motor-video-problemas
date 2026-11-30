@@ -8,12 +8,14 @@ version = "0.1.0"
 description = "Videos cortos (9:16) de problemas de física con Manim, narración y subtítulos, a partir de un guion YAML."
 readme = "README.md"
 requires-python = ">=3.10"
+license = { text = "MIT" }
 authors = [
     { name = "David Aguayo Vera" },
     { name = "Gladys Farias" },
 ]
 keywords = ["física", "manim", "educación", "videos", "problemas resueltos"]
 classifiers = [
+    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Natural Language :: Spanish",
     "Topic :: Education",

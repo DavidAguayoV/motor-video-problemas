@@ -208,4 +208,5 @@ regenerar el video entero.
 
 ## Licencia
 
-Por definir.
+[MIT](LICENSE): puedes usar, modificar y redistribuir el motor, también en material
+institucional, manteniendo el aviso de autoría.
