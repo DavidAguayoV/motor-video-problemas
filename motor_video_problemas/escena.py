@@ -1,7 +1,7 @@
 """Escena base: lee un ``Problema`` y genera el reel completo.
 
 Es la única escena de Manim del proyecto: el guion viene del YAML y la
-animación física del sistema registrado en ``motor_video_fisica/sistemas``.
+animación física del sistema registrado en ``motor_video_problemas/sistemas``.
 
 Con narración (``motor.voz.Narracion``) el video sigue al audio continuo:
 cada fase empieza cuando la voz empieza su frase, las acciones con
@@ -93,7 +93,7 @@ class EscenaProblema(Scene):
         R = P.resultado
         nuevo = C.titulo_paso(None, R.titulo, E, L, color=E.acento)
         caja = C.caja_resultado(R.eq, E, L, tpl)
-        principal = [Create(caja[0]), FadeIn(caja[1], scale=1.2), chips.resolver()]
+        principal = [Create(caja[0]), FadeIn(caja[1], scale=1.2), chips.resolver(), *sistema.al_resultado()]
         if R.nota and not self.con_subtitulos:   # con subtítulos, la voz ya dice la nota
             principal.append(FadeIn(C.nota(R.nota, E, tpl, caja, y_min=self._y_min_inferior(L),
                                            ancho_max=L.segura.ancho), shift=UP * 0.15))

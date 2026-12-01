@@ -1,0 +1,75 @@
+# Ejemplo 4 — Economía: interés compuesto (sistema 'grafico').
+# El mismo orden CLARO que los ejemplos de física: enunciado y fichas, pasos en
+# símbolos, una sola sustitución con números y el resultado.
+
+id: ej04_interes_compuesto
+nivel: ECONOMÍA
+color: verde
+tema: Matemática financiera · Interés compuesto
+titulo: ¿Cuánto crece un millón?
+
+# --- Comprender ------------------------------------------------------------------
+enunciado: |
+  Se deposita $C_0 = [[C0]]$ de pesos a una tasa de $r = [[r]]$ anual,
+  con \textbf{interés compuesto}. ¿Cuánto hay después de $n = [[n]]$?
+voz_enunciado: >
+  ¿Cuánto crece un millón en diez años? Se deposita [[C0]] de pesos a una tasa
+  del [[r:n]] por ciento anual, con interés compuesto. ¿Cuánto hay al final?
+
+# --- Listar -------------------------------------------------------------------------
+datos:
+  C0: {valor: "1,00", unidad: '\text{millones}', tex: 'C_0', rol: entrada}
+  r:  {valor: "6,00", unidad: '%', rol: cambio}
+  n:  {valor: "10", unidad: '\text{años}'}
+
+resultados:
+  Cn:  {expr: C0*(1 + r/100)**n, unidad: '\text{millones}', tex: 'C_n', rol: salida}
+  rd:  {expr: r/100, cifras: 3, incognita: false}
+  Cs:  {expr: C0*(1 + r/100*n), unidad: '\text{millones}', incognita: false}
+
+chips: [C0, r, n, Cn]
+
+# Un gráfico: las curvas se trazan cuando la voz lo dice; el punto se marca en el resultado.
+sistema:
+  tipo: grafico
+  x: {desde: 0, hasta: n, marcas: [0, 5, 10], tex: '\text{años}'}
+  y: {desde: 0, hasta: 2, marcas: [0, 1, 2], tex: '\text{millones}'}
+  curvas:
+    - {id: compuesto, expr: 'C0*(1 + r/100)**x', rol: salida, tex: '\text{compuesto}'}
+    - {id: simple,    expr: 'C0*(1 + r/100*x)',  rol: dato,   tex: '\text{simple}'}
+  puntos:
+    - {id: final, x: n, curva: compuesto, rol: incognita, tex: '[[Cn]]'}
+
+# --- Analizar --------------------------------------------------------------------
+pasos:
+  - titulo: El primer año
+    eq: '\col{salida}{C_1} = \col{entrada}{C_0} + \col{cambio}{r}\,\col{entrada}{C_0} = \col{entrada}{C_0}\,(1 + \col{cambio}{r})'
+    voz: >
+      Al primer año se suma el interés: el capital más la tasa por el capital.
+      Es decir, el capital se multiplica por uno más la tasa.
+
+  - titulo: Cada año multiplica lo anterior
+    eq: '\col{salida}{C_2} = \col{salida}{C_1}\,(1 + \col{cambio}{r}) = \col{entrada}{C_0}\,(1 + \col{cambio}{r})^2'
+    voz: >
+      El segundo año, el interés se calcula sobre lo que ya creció. Por eso se
+      llama compuesto: el factor se repite.
+
+  - titulo: Después de n años
+    eq: '\col{salida}{C_n} = \col{entrada}{C_0}\,(1 + \col{cambio}{r})^{n}'
+    sistema: [{trazar: [compuesto], al_decir: curva}, {trazar: [simple], al_decir: recta}]
+    voz: >
+      Después de ene años, el factor queda elevado a ene. Por eso la curva se
+      dobla hacia arriba, y la recta del interés simple se queda atrás.
+
+# --- Resolver con números ---------------------------------------------------------
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: '\col{salida}{C_{10}} = [[C0:n]]\cdot(1 + [[rd:n]])^{[[n:n]]}'
+  voz: Reemplazamos los datos.
+
+# --- Observar -----------------------------------------------------------------------
+resultado:
+  eq: '\col{salida}{C_{10}} = [[Cn]]'
+  voz: >
+    Hay [[Cn]] de pesos. Con interés simple serían [[Cs]]: la diferencia es el
+    interés que ganó el propio interés.

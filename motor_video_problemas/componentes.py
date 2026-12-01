@@ -22,6 +22,9 @@ def crear_tex_template(estilo: Estilo) -> TexTemplate:
     """
     colores = dict(estilo.roles)
     colores.update(acento=estilo.acento, primario=estilo.primario, suave=estilo.texto_suave)
+    from .estilos import ALIAS_GENERALES
+    for rol in ALIAS_GENERALES:                 # \col{entrada}{...}, \col{incognita}{...}
+        colores.setdefault(rol, estilo.color(rol))
     defs = "\n".join(rf"\definecolor{{{k}}}{{HTML}}{{{v.lstrip('#')}}}" for k, v in colores.items())
     t = TexTemplate()
     t.add_to_preamble(r"\usepackage{xcolor}" + "\n" + defs + r"""

@@ -1,7 +1,7 @@
 """Carga y validación de los archivos de problema (YAML).
 
 Este módulo no depende de Manim: se puede usar para validar un problema
-(``motor-video-fisica guion.yaml --validar``) sin renderizar nada.
+(``motor-video-problemas guion.yaml --validar``) sin renderizar nada.
 """
 from __future__ import annotations
 
@@ -270,7 +270,7 @@ def cargar_problema(ruta: str | Path) -> Problema:
     if desconocidas:
         raise ErrorConfig(f"{ruta.name}: claves desconocidas {sorted(desconocidas)}. "
                           f"Válidas: {sorted(CLAVES_RAIZ)}")
-    for clave in ("titulo", "enunciado", "datos", "sistema", "pasos", "sustitucion", "resultado"):
+    for clave in ("titulo", "enunciado", "datos", "pasos", "sustitucion", "resultado"):
         if clave not in raw:
             raise ErrorConfig(f"{ruta.name}: falta la clave obligatoria '{clave}'")
 
@@ -335,7 +335,7 @@ def cargar_problema(ruta: str | Path) -> Problema:
             raise ErrorConfig(f"{ruta.name}: chip '{k}' no está en 'datos' ni en 'resultados'")
     problema.chips = list(chips)
 
-    sistema = raw["sistema"]
+    sistema = raw.get("sistema") or {"tipo": "pizarra"}    # sin sistema: pizarra (cualquier asignatura)
     if not isinstance(sistema, dict) or "tipo" not in sistema:
         raise ErrorConfig(f"{ruta.name}: 'sistema' debe tener al menos 'tipo'")
     problema.acciones_enunciado = _acciones(sistema.pop("enunciado", None), "sistema.enunciado")

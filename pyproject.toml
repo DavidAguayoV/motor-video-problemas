@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "motor-video-fisica"
-version = "0.1.0"
-description = "Videos cortos (9:16) de problemas de física con Manim, narración y subtítulos, a partir de un guion YAML."
+name = "motor-video-problemas"
+version = "0.2.0"
+description = "Videos cortos (9:16) de problemas resueltos de cualquier asignatura (física, química, economía, matemática...) con Manim, narración y subtítulos, a partir de un guion YAML."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -13,7 +13,7 @@ authors = [
     { name = "David Aguayo Vera" },
     { name = "Gladys Farias" },
 ]
-keywords = ["física", "manim", "educación", "videos", "problemas resueltos"]
+keywords = ["educación", "primer año", "bachillerato", "problemas resueltos", "manim", "videos", "física", "química", "economía"]
 classifiers = [
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
@@ -30,10 +30,11 @@ dependencies = [
 ]
 
 [project.scripts]
-motor-video-fisica = "motor_video_fisica.cli:main"
+motor-video-problemas = "motor_video_problemas.cli:main"
+motor-video-fisica = "motor_video_problemas.cli:main"     # nombre antiguo, sigue funcionando
 
 [tool.setuptools]
-packages = ["motor_video_fisica", "motor_video_fisica.sistemas"]
+packages = ["motor_video_problemas", "motor_video_problemas.sistemas"]
 
 [tool.setuptools.package-data]
-motor_video_fisica = ["pronunciacion.yaml"]
+motor_video_problemas = ["pronunciacion.yaml"]

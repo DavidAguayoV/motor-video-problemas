@@ -29,7 +29,17 @@ ROLES = (
     "onda",       # primera onda (o la única)
     "onda2",      # segunda onda (interferencia, batido)
     "resultante", # superposición / suma
+    # Roles generales, para cualquier asignatura (no solo física):
+    "entrada",    # lo que entra o se aplica (capital, reactivo, insumo)
+    "salida",     # lo que se obtiene (producto, ingreso, rendimiento)
+    "perdida",    # lo que se pierde o se descuenta (costo, impuesto, merma)
+    "cambio",     # tasas y variaciones (interés, velocidad de reacción, pendiente)
+    "incognita",  # lo que se busca (usa el acento del curso)
 )
+
+# Si una paleta no define un rol general, usa el de física equivalente.
+ALIAS_GENERALES = {"entrada": "aplicada", "salida": "peso", "perdida": "friccion",
+                   "cambio": "velocidad", "incognita": "acento"}
 
 
 
@@ -58,6 +68,8 @@ class Estilo:
             return self.roles[rol]
         if hasattr(self, rol):
             return getattr(self, rol)
+        if rol in ALIAS_GENERALES:
+            return self.color(ALIAS_GENERALES[rol])
         raise KeyError(f"Rol de color desconocido: '{rol}'. Disponibles: {', '.join(ROLES)}")
 
 

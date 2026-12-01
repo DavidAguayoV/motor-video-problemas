@@ -1,0 +1,68 @@
+# Ejemplo 6 — Cualquier ramo: ¿qué nota necesito en el examen?
+# SIN sección 'sistema': el motor usa la pizarra por defecto, con una tarjeta por
+# ficha y la incógnita con «?», que se revela sola en el resultado. Es la forma
+# más simple de escribir un guion para cualquier asignatura.
+
+id: ej06_nota_examen
+nivel: PRIMER AÑO
+color: ambar
+tema: Promedio ponderado
+titulo: ¿Qué nota necesito en el examen?
+
+# --- Comprender ------------------------------------------------------------------
+enunciado: |
+  Llegas al examen con nota de presentación $P = [[P]]$, que vale el $[[wP]]$.
+  El examen vale el resto. ¿Qué nota necesitas para aprobar con $A = [[A]]$?
+voz_enunciado: >
+  ¿Qué nota necesito en el examen? Llegas con un [[P]] de presentación, que vale
+  el [[wP:n]] por ciento. El examen vale el resto. ¿Cuánto necesitas para aprobar
+  con un [[A]]?
+
+# --- Listar -------------------------------------------------------------------------
+datos:
+  P:  {valor: "4,6", rol: entrada}
+  wP: {valor: "70", unidad: '%', tex: 'w_P'}
+  A:  {valor: "4,0", rol: salida}
+
+resultados:
+  E:   {expr: (A - wP/100*P)/(1 - wP/100), cifras: 2}
+  wPd: {expr: wP/100, cifras: 2, incognita: false}
+  wEd: {expr: 1 - wP/100, cifras: 2, incognita: false}
+
+chips: [P, wP, A, E]
+
+# (sin 'sistema:' -> pizarra con las fichas P, wP, A y E = ?)
+
+# --- Analizar --------------------------------------------------------------------
+pasos:
+  - titulo: El promedio ponderado
+    eq: '\col{salida}{A} = w_P\,\col{entrada}{P} + w_E\,E'
+    sistema: [{resaltar: [P, wP], al_decir: presentación}]
+    voz: >
+      La nota final es un promedio ponderado: el peso de la presentación por la
+      presentación, más el peso del examen por el examen.
+
+  - titulo: Los pesos suman uno
+    eq: 'w_E = 1 - w_P'
+    voz: >
+      Los pesos suman cien por ciento, así que el examen vale lo que falta.
+
+  - titulo: Despejamos el examen
+    eq: 'E = \dfrac{\col{salida}{A} - w_P\,\col{entrada}{P}}{w_E}'
+    sistema: [{resaltar: [A], al_decir: despejamos}]
+    voz: >
+      Despejamos el examen: la nota que quieres, menos lo que ya tienes asegurado,
+      dividido por el peso del examen.
+
+# --- Resolver con números ---------------------------------------------------------
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: 'E = \dfrac{[[A:n]] - [[wPd:n]]\cdot[[P:n]]}{[[wEd:n]]}'
+  voz: Reemplazamos los datos.
+
+# --- Observar -----------------------------------------------------------------------
+resultado:
+  eq: 'E = [[E]]'
+  voz: >
+    Necesitas un [[E]]. Menos de un cuatro: la presentación ya hizo casi todo el
+    trabajo.

@@ -217,7 +217,7 @@ class Cuerpo:
         self.mob.add_updater(lambda m: m.move_to(self.centro()))
         self.mob.move_to(self.centro())
         # 'figura: <nombre>' en el sistema del YAML: el cuerpo se dibuja con una figura
-        # registrada por el usuario (motor_video_fisica/extensiones.py). Sin la clave, bloque.
+        # registrada por el usuario (motor_video_problemas/extensiones.py). Sin la clave, bloque.
         from ..extensiones import FIGURAS, figura_de
         figura = figura_de(sistema, rotulo)
         if figura:
@@ -350,6 +350,11 @@ class Sistema:
         """Aceleraciones (m/s²) de los cuerpos que mueve 'mover', el real primero y luego
         los fantasmas. Lo usa ``mover: {tiempo: fisico}``; por defecto, la máxima."""
         return [self.recorrido()[1]]
+
+    def al_resultado(self) -> list:
+        """Animaciones que el sistema agrega solo en la fase de resultado (la pizarra
+        revela sus incógnitas; el gráfico marca sus puntos). Por defecto, ninguna."""
+        return []
 
     def direcciones(self) -> dict:
         """Nombres de dirección propios del sistema (p.ej. 'baja_plano')."""

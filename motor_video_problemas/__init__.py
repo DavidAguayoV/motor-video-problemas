@@ -1,4 +1,4 @@
-"""motor-video-fisica: videos cortos de problemas de física con Manim, a partir de un guion YAML.
+"""motor-video-problemas: videos cortos de problemas resueltos (cualquier asignatura) con Manim, a partir de un guion YAML.
 
 Un video es un archivo YAML con el enunciado, los datos, los pasos simbólicos, la
 sustitución numérica y el resultado. El motor calcula los resultados, narra el guion

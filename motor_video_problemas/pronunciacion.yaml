@@ -33,6 +33,9 @@ numeros:
 # Las variantes se normalizan solas: m/s^2, m/s², m / s² son la misma clave.
 # --------------------------------------------------------------------------
 unidades:
+  g/mol: gramos por mol
+  '\text{millones}': millones
+  '\text{personas}': personas
   m: metros
   cm: centímetros
   mm: milímetros
@@ -141,6 +144,9 @@ unidades:
 # Cómo se dice la unidad cuando el número es 1 ("un metro por segundo").
 # Si no está aquí, se usa la forma plural.
 unidades_singular:
+  g/mol: gramo por mol
+  '\text{millones}': millón
+  '\text{personas}': persona
   MJ/kg: megajoule por kilogramo
   MJ/L: megajoule por litro
   N/m: newton por metro

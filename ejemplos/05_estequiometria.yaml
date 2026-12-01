@@ -1,0 +1,84 @@
+# Ejemplo 5 — Química: estequiometría (sistema 'pizarra' con tarjetas y flechas).
+# Las tarjetas de los moles aparecen cuando la voz las nombra; las incógnitas
+# («?») se revelan solas en el resultado.
+
+id: ej05_estequiometria
+nivel: QUÍMICA
+color: turquesa
+tema: Estequiometría · De gramos a gramos
+titulo: ¿Cuánta agua sale del hidrógeno?
+
+# --- Comprender ------------------------------------------------------------------
+enunciado: |
+  Se queman $[[mH2]]$ de hidrógeno con oxígeno en exceso:
+  $2\,\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\,\mathrm{H_2O}$. ¿Cuántos gramos de agua se forman?
+voz_enunciado: >
+  ¿Cuánta agua sale del hidrógeno? Se queman [[mH2]] de hidrógeno con oxígeno de
+  sobra. ¿Cuántos gramos de agua se forman?
+
+# --- Listar -------------------------------------------------------------------------
+datos:
+  mH2:  {valor: "4,00", unidad: g, tex: 'm_{H_2}', rol: entrada}
+  MH2:  {valor: "2,02", unidad: g/mol, tex: 'M_{H_2}'}
+  MH2O: {valor: "18,0", unidad: g/mol, tex: 'M_{H_2O}'}
+
+resultados:
+  nH2:  {expr: mH2/MH2, unidad: mol, tex: 'n_{H_2}', rol: cambio, incognita: false}
+  mH2O: {expr: mH2/MH2*MH2O, unidad: g, tex: 'm_{H_2O}', rol: salida}
+
+chips: [mH2, MH2, MH2O, mH2O]
+
+# El camino de los moles: gramos -> moles -> moles -> gramos.
+sistema:
+  tipo: pizarra
+  tarjetas:
+    - {id: H2,   titulo: Hidrógeno,    tex: '[[mH2]]', rol: entrada}
+    - {id: H2O,  titulo: Agua,         tex: 'm = \mathord{?}', revela: '[[mH2O]]', rol: salida}
+    - {id: nH2,  titulo: Moles de H₂,  tex: 'n = \mathord{?}', revela: '[[nH2]]', rol: cambio, oculta: true}
+    - {id: nH2O, titulo: Moles de H₂O, tex: 'n = \mathord{?}', revela: '[[nH2]]', rol: cambio, oculta: true}
+  filas: [[H2, H2O], [nH2, nH2O]]
+  flechas:
+    - {id: a_moles,  de: H2,   a: nH2,  tex: '\div M_{H_2}', oculta: true}
+    - {id: igual,    de: nH2,  a: nH2O, tex: '2:2', oculta: true}
+    - {id: a_gramos, de: nH2O, a: H2O,  tex: '\times M_{H_2O}', oculta: true}
+
+# --- Analizar --------------------------------------------------------------------
+pasos:
+  - titulo: La ecuación balanceada
+    eq: '2\,\mathrm{H_2} + \mathrm{O_2} \rightarrow 2\,\mathrm{H_2O}'
+    sistema: [{resaltar: [H2, H2O], al_decir: agua}]
+    voz: >
+      La ecuación balanceada dice que dos moléculas de hidrógeno dan dos de agua.
+      La receta habla en moles, no en gramos.
+
+  - titulo: De gramos a moles
+    eq: '\col{cambio}{n_{H_2}} = \dfrac{\col{entrada}{m_{H_2}}}{M_{H_2}}'
+    sistema: [{mostrar: [nH2, a_moles], al_decir: moles}]
+    voz: >
+      Primero pasamos a moles: la masa dividida por la masa molar.
+
+  - titulo: Los coeficientes mandan
+    eq: '\col{cambio}{n_{H_2O}} = \col{cambio}{n_{H_2}}'
+    sistema: [{mostrar: [nH2O, igual], al_decir: misma}]
+    voz: >
+      Dos a dos: por cada mol de hidrógeno sale un mol de agua. Es la misma
+      cantidad de moles.
+
+  - titulo: De moles a gramos
+    eq: '\col{salida}{m_{H_2O}} = \col{cambio}{n_{H_2O}}\,M_{H_2O} = \dfrac{\col{entrada}{m_{H_2}}}{M_{H_2}}\,M_{H_2O}'
+    sistema: [{mostrar: [a_gramos], al_decir: gramos}]
+    voz: >
+      Y volvemos a gramos multiplicando por la masa molar del agua.
+
+# --- Resolver con números ---------------------------------------------------------
+sustitucion:
+  titulo: Reemplazamos los datos
+  eq: '\col{salida}{m_{H_2O}} = \dfrac{[[mH2:n]]}{[[MH2:n]]}\cdot[[MH2O:n]]'
+  voz: Reemplazamos los datos.
+
+# --- Observar -----------------------------------------------------------------------
+resultado:
+  eq: '\col{salida}{m_{H_2O}} = [[mH2O]]'
+  voz: >
+    Se forman [[mH2O]] de agua. Casi nueve veces la masa del hidrógeno: el resto
+    lo pone el oxígeno, que es mucho más pesado.

@@ -7,10 +7,10 @@ diagramación y animaciones son las mismas en todos los temas.
 
 Se elige así, en este orden:
 
-    motor-video-fisica guion.yaml --color rojo           # línea de comandos
+    motor-video-problemas guion.yaml --color rojo           # línea de comandos
     color: rojo                                          # en el YAML
     color: {fondo: "#2B1838", acento: "#D9A6F2"}         # en el YAML, a medida
-    MVF_COLOR=verde motor-video-fisica guion.yaml        # variable de entorno
+    MVP_COLOR=verde motor-video-problemas guion.yaml        # variable de entorno
     (sin nada)                                           # azul
 
 La etiqueta de arriba a la izquierda es el ``nivel:`` del YAML (p. ej. «FÍSICA 1»);
@@ -24,19 +24,19 @@ import os
 from dataclasses import dataclass
 
 CURSOS = {
-    "azul":     {"nombre": "FÍSICA", "fondo": "#0B1F3A", "acento": "#4DA3FF"},
-    "rojo":     {"nombre": "FÍSICA", "fondo": "#3A0F14", "acento": "#FF5A5F"},
-    "ambar":    {"nombre": "FÍSICA", "fondo": "#3A2C05", "acento": "#FFC72C"},
-    "verde":    {"nombre": "FÍSICA", "fondo": "#0C2B1E", "acento": "#3DDC97"},
-    "violeta":  {"nombre": "FÍSICA", "fondo": "#24123F", "acento": "#B388FF"},
-    "turquesa": {"nombre": "FÍSICA", "fondo": "#062E33", "acento": "#2DD4D4"},
-    "gris":     {"nombre": "FÍSICA", "fondo": "#1F2933", "acento": "#9AA5B1"},
-    "lila":     {"nombre": "FÍSICA", "fondo": "#2B1838", "acento": "#D9A6F2"},
+    "azul":     {"nombre": "MI CURSO", "fondo": "#0B1F3A", "acento": "#4DA3FF"},
+    "rojo":     {"nombre": "MI CURSO", "fondo": "#3A0F14", "acento": "#FF5A5F"},
+    "ambar":    {"nombre": "MI CURSO", "fondo": "#3A2C05", "acento": "#FFC72C"},
+    "verde":    {"nombre": "MI CURSO", "fondo": "#0C2B1E", "acento": "#3DDC97"},
+    "violeta":  {"nombre": "MI CURSO", "fondo": "#24123F", "acento": "#B388FF"},
+    "turquesa": {"nombre": "MI CURSO", "fondo": "#062E33", "acento": "#2DD4D4"},
+    "gris":     {"nombre": "MI CURSO", "fondo": "#1F2933", "acento": "#9AA5B1"},
+    "lila":     {"nombre": "MI CURSO", "fondo": "#2B1838", "acento": "#D9A6F2"},
 }
 
 TEXTO = "#F5F7FA"                 # texto principal, igual en todos los temas
 CURSO_POR_DEFECTO = "azul"
-VARIABLE_ENTORNO = "MVF_COLOR"
+VARIABLE_ENTORNO = "MVP_COLOR"
 OSCURECER = 0.18                  # el pie del degradé es un 18 % más oscuro que el fondo
 
 
@@ -78,7 +78,8 @@ def get_tema(curso=None, etiqueta: str | None = None) -> Tema:
 
 def curso_elegido(argumento=None):
     """El tema pedido: el argumento, si no la variable de entorno, si no el de por defecto."""
-    return argumento or os.environ.get(VARIABLE_ENTORNO) or CURSO_POR_DEFECTO
+    return (argumento or os.environ.get(VARIABLE_ENTORNO) or os.environ.get("MVF_COLOR")   # nombre antiguo
+            or CURSO_POR_DEFECTO)
 
 
 # ---------------------------------------------------------------------------

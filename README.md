@@ -1,23 +1,32 @@
-# motor-video-fisica
+# motor-video-problemas
 
-Videos cortos verticales (9:16, ~50 s) de **problemas de física resueltos paso a paso**,
-con animación, narración y subtítulos sincronizados, a partir de un **guion YAML**.
+Videos cortos verticales (9:16, ~50 s) de **problemas resueltos paso a paso**, para
+**cualquier asignatura con problemas tipo**: física, química, economía, matemática,
+estadística, contabilidad… Con animación, narración y subtítulos sincronizados, a partir de
+un **guion YAML**.
 
 Un video no se programa: se escribe. El guion trae el enunciado, los datos, los pasos en
 símbolos, la sustitución numérica y el resultado. El motor calcula los resultados, narra el
-guion, sincroniza cada ecuación y cada flecha con la palabra que la nombra, y entrega un `.mp4`
-listo para el teléfono o para proyectar en clase.
+guion, sincroniza cada ecuación, tarjeta, curva o flecha con la palabra que la nombra, y
+entrega un `.mp4` listo para el teléfono o para proyectar en clase.
 
 ```bash
-motor-video-fisica ejemplos/01_bloque_friccion.yaml
+motor-video-problemas ejemplos/06_nota_examen.yaml        # cualquier ramo: ¿qué nota necesito?
+motor-video-problemas ejemplos/04_interes_compuesto.yaml  # economía, con un gráfico
+motor-video-problemas ejemplos/01_bloque_friccion.yaml    # física, con un sistema animado
 ```
 
 El guion se escribe a mano o con **cualquier IA** (ver [Con cualquier IA, o sin IA](#con-cualquier-ia-o-sin-ia));
 el render es local y no necesita claves ni cuentas.
 
-Nació en el curso FIS093 «Introducción a la Física» del Bachillerato en Ingeniería de la
-Universidad Adolfo Ibáñez (Chile), para que el estudiante vea en el teléfono el **mismo
-procedimiento** que usa en la sala.
+Está pensado para **programas de bachillerato y cursos de primer año de cualquier carrera**:
+que el estudiante vea en el teléfono el **mismo procedimiento** que usa en la sala, en
+cualquier ramo. Nació en el curso FIS093 «Introducción a la Física» del Bachillerato en
+Ingeniería de la Universidad Adolfo Ibáñez (Chile); por eso trae también sistemas animados de
+física.
+
+> Antes se llamaba `motor-video-fisica`. El enlace antiguo redirige aquí y el comando
+> `motor-video-fisica` sigue funcionando.
 
 ---
 
@@ -28,11 +37,11 @@ Analizar, Resolver, Observar). El video no nombra las letras: las recorre.
 
 | Etapa | En el guion | En el video |
 |---|---|---|
-| **C**omprender | `titulo`, `enunciado`, `voz_enunciado` | La pregunta-gancho y el sistema animado |
+| **C**omprender | `titulo`, `enunciado`, `voz_enunciado` | La pregunta-gancho y la pizarra, el gráfico o el sistema animado |
 | **L**istar | `datos`, `resultados`, `chips` | Las fichas de arriba, con la incógnita en «?» |
-| **A**nalizar | `pasos` | La ley que vale y por qué, **solo en símbolos** |
+| **A**nalizar | `pasos` | La relación que vale (ley, fórmula, definición) y por qué, **solo en símbolos** |
 | **R**esolver | último paso (despeje) + `sustitucion` | El despeje con letras; los números aparecen **una sola vez**, en el penúltimo paso |
-| **O**bservar | `resultado` | El número y lo que dice del sistema (en la voz) |
+| **O**bservar | `resultado` | El número y lo que significa (en la voz) |
 
 La plantilla comentada está en [`plantillas/plantilla_claro.yaml`](plantillas/plantilla_claro.yaml).
 
@@ -78,8 +87,8 @@ pip install -e .
 ### Comprobar
 
 ```bash
-motor-video-fisica plantillas/plantilla_claro.yaml --validar                # lee el guion, no renderiza
-motor-video-fisica plantillas/plantilla_claro.yaml --calidad borrador --sin-voz
+motor-video-problemas plantillas/plantilla_claro.yaml --validar                # lee el guion, no renderiza
+motor-video-problemas plantillas/plantilla_claro.yaml --calidad borrador --sin-voz
 ```
 
 El primero imprime el plan de fases y los resultados calculados; el segundo deja
@@ -90,12 +99,12 @@ El primero imprime el plan de fases y los resultados calculados; el segundo deja
 ## Uso
 
 ```bash
-motor-video-fisica guion.yaml                      # alta calidad (1080×1920), con voz
-motor-video-fisica guion.yaml --calidad borrador   # 540×960, para revisar rápido
-motor-video-fisica ejemplos/                       # todos los .yaml de la carpeta
-motor-video-fisica guion.yaml --sin-voz            # mudo; no necesita internet
-motor-video-fisica guion.yaml --color rojo --firma "@micuenta"
-motor-video-fisica guion.yaml --voz es-MX-DaliaNeural --velocidad +5%
+motor-video-problemas guion.yaml                      # alta calidad (1080×1920), con voz
+motor-video-problemas guion.yaml --calidad borrador   # 540×960, para revisar rápido
+motor-video-problemas ejemplos/                       # todos los .yaml de la carpeta
+motor-video-problemas guion.yaml --sin-voz            # mudo; no necesita internet
+motor-video-problemas guion.yaml --color rojo --firma "@micuenta"
+motor-video-problemas guion.yaml --voz es-MX-DaliaNeural --velocidad +5%
 ```
 
 | Opción | Qué hace |
@@ -119,13 +128,16 @@ ni cuenta. La primera vez que se narra un guion hace falta internet; después qu
 
 ## El guion
 
-Los tres ejemplos de [`ejemplos/`](ejemplos) están comentados:
+Los ejemplos de [`ejemplos/`](ejemplos) están comentados:
 
-| Ejemplo | Sistema | Qué muestra |
-|---|---|---|
-| `01_bloque_friccion.yaml` | `bloque_horizontal` | Segunda ley con fricción; bloque translúcido sin fricción para comparar |
-| `02_plano_inclinado.yaml` | `plano_inclinado` | Ejes inclinados, componentes del peso, la masa se cancela |
-| `03_mesa_polea.yaml` | `mesa_polea` | Dos cuerpos, una cuerda; la tensión se cancela al sumar |
+| Ejemplo | Asignatura | Sistema | Qué muestra |
+|---|---|---|---|
+| `06_nota_examen.yaml` | Cualquier ramo | *(ninguno: pizarra)* | El guion más simple: sin sección `sistema`, una tarjeta por dato y la incógnita con «?» |
+| `05_estequiometria.yaml` | Química | `pizarra` | Tarjetas y flechas: de gramos a moles, de moles a moles, de moles a gramos |
+| `04_interes_compuesto.yaml` | Economía | `grafico` | Interés compuesto contra simple; las curvas se trazan cuando la voz las nombra |
+| `01_bloque_friccion.yaml` | Física | `bloque_horizontal` | Segunda ley con fricción; bloque translúcido sin fricción para comparar |
+| `02_plano_inclinado.yaml` | Física | `plano_inclinado` | Ejes inclinados, componentes del peso, la masa se cancela |
+| `03_mesa_polea.yaml` | Física | `mesa_polea` | Dos cuerpos, una cuerda; la tensión se cancela al sumar |
 
 Lo esencial:
 
@@ -134,15 +146,33 @@ Lo esencial:
 - **Las cifras significativas** salen de cómo se escribe el dato: `"2,50"` tiene tres.
 - **Números solo en `sustitucion`.** En los pasos, todo en símbolos.
 - **`voz`** se escribe como se pronuncia («mu ka», «eme por ge»). La tabla
-  `pronunciacion.yaml` lee unidades y símbolos en los `[[...]]`.
-- **Colores por rol** en las ecuaciones: `\col{peso}{m g}`, `\col{normal}{N}`,
-  `\col{friccion}{f_k}`, `\col{tension}{T}`, `\col{aplicada}{F}`, `\col{acel}{a}`,
-  `\col{velocidad}{v}`, `\col{cinetica}{K}`. La flecha y su ecuación comparten color.
-- **Acciones sincronizadas** con la voz: `{fuerzas: [N], al_decir: normal}` hace crecer la
-  normal justo cuando la voz dice «normal».
+  `pronunciacion.yaml` lee unidades y símbolos en los `[[...]]`; para una unidad nueva
+  (`g/mol`, `\text{millones}`) basta una línea en esa tabla.
+- **Colores por rol**, nunca por nombre de color: el mismo símbolo tiene el mismo color en la
+  ficha, en la tarjeta o flecha y en la ecuación.
+  - Generales, para cualquier asignatura: `\col{entrada}{C_0}` (lo que entra: capital,
+    reactivo, insumo), `\col{salida}{C_n}` (lo que se obtiene), `\col{perdida}{c}` (costos,
+    mermas), `\col{cambio}{r}` (tasas, variaciones), `\col{incognita}{x}` y `\col{dato}{d}`.
+  - De física: `peso`, `normal`, `friccion`, `tension`, `aplicada`, `acel`, `velocidad`,
+    `cinetica`, `potencial`, `trabajo`, `calor`…
+- **Acciones sincronizadas** con la voz: `{mostrar: [nH2], al_decir: moles}` hace aparecer
+  la tarjeta justo cuando la voz dice «moles»; `{fuerzas: [N], al_decir: normal}` hace crecer
+  la normal cuando dice «normal».
 - **~150 palabras** de voz dan ~50 s de video.
 
 ### Sistemas incluidos
+
+**Generales** (cualquier asignatura):
+
+| `tipo` | Parámetros principales | Acciones |
+|---|---|---|
+| `pizarra` (por defecto) | `tarjetas: [{id, titulo, tex, revela, rol, oculta}]`, `filas`, `flechas: [{de, a, tex, rol}]` | `mostrar`, `revelar`, `resaltar`, `atenuar`, `restaurar`, `ocultar` |
+| `grafico` | `x`/`y: {desde, hasta, marcas, tex}`, `curvas: [{id, expr, rol, tex}]` (la variable es `x`), `puntos: [{id, x, curva, tex}]` | `trazar`, `punto`, `mostrar`, `resaltar`, `atenuar`, `ocultar` |
+
+Si el guion **no tiene** sección `sistema:`, el motor usa la pizarra con una tarjeta por ficha.
+En el resultado, la pizarra revela sola las tarjetas con «?» y el gráfico marca sus puntos.
+
+**De física** (sistemas animados con fuerzas y movimiento):
 
 | `tipo` | Parámetros principales |
 |---|---|
@@ -151,21 +181,23 @@ Lo esencial:
 | `atwood` | `masas: [m1, m2]`, `aceleracion`, `fuerzas` |
 | `mesa_polea` | `masas: [m1, m2]`, `aceleracion`, `superficie`, `fuerzas` |
 
-Acciones disponibles en `sistema:` de cada paso: `fuerzas`, `dcl`, `resaltar`, `atenuar`,
-`restaurar`, `ocultar`, `ejes`, `mover`.
+Acciones de los sistemas de física: `fuerzas`, `dcl`, `resaltar`, `atenuar`, `restaurar`,
+`ocultar`, `ejes`, `mover`.
 
 ### Agregar sistemas o figuras propias
 
 **Un sistema nuevo** es una clase que hereda de `Sistema` y se registra con
 `@registrar("nombre")`. Guárdala en un `.py` y cárgala con `--extension`; o agrégala a
-`motor_video_fisica/sistemas/`, que se importa solo. Los tres sistemas incluidos sirven de modelo.
+`motor_video_problemas/sistemas/`, que se importa solo. `sistemas/pizarra.py` (pizarra y
+gráfico) es el modelo más simple; los de física muestran movimiento y fuerzas. Así se puede
+agregar, por ejemplo, un circuito, una molécula, un balance contable o un diagrama de flujo.
 
 **Una figura propia** para un cuerpo (un carrito, una pelota, un personaje):
 
 ```python
 # mis_figuras.py
 from manim import Circle, VGroup
-from motor_video_fisica.extensiones import registrar_figura
+from motor_video_problemas.extensiones import registrar_figura
 
 @registrar_figura("pelota")
 def pelota(cuerpo, rotulo, tam_rotulo):
@@ -181,7 +213,7 @@ sistema:
 ```
 
 ```bash
-motor-video-fisica guion.yaml --extension mis_figuras.py
+motor-video-problemas guion.yaml --extension mis_figuras.py
 ```
 
 ---
@@ -205,34 +237,36 @@ volver a renderizar.
 ### Paso a paso con un chat de IA
 
 1. Abre el chat que prefieras y pega este mensaje, seguido del contenido de
-   `plantillas/plantilla_claro.yaml` y de un ejemplo (por ejemplo `ejemplos/01_bloque_friccion.yaml`):
+   `plantillas/plantilla_claro.yaml` y del ejemplo más parecido a tu problema (por ejemplo
+   `ejemplos/05_estequiometria.yaml` para química o `ejemplos/04_interes_compuesto.yaml` si
+   hay un gráfico):
 
    ```text
-   Escribe un guion YAML para el motor «motor-video-fisica», con exactamente la misma
+   Escribe un guion YAML para el motor «motor-video-problemas», con exactamente la misma
    estructura que la plantilla y el ejemplo que pego abajo. El problema es:
    <enunciado del problema y, si lo tienes, su desarrollo>
-   Reglas: usa solo uno de los sistemas del ejemplo (bloque_horizontal, plano_inclinado,
-   atwood o mesa_polea); los resultados se calculan con expr:, nunca a mano; los pasos van
-   solo en símbolos y los números aparecen una sola vez, en sustitucion; la voz suma unas
-   150 palabras y se escribe como se pronuncia. Responde solo con el YAML.
+   Reglas: si no es un problema de física, usa el sistema pizarra o grafico (o ninguno);
+   los resultados se calculan con expr:, nunca a mano; los pasos van solo en símbolos y los
+   números aparecen una sola vez, en sustitucion; la voz suma unas 150 palabras y se
+   escribe como se pronuncia. Responde solo con el YAML.
    ```
 
 2. Guarda la respuesta como `mi_problema.yaml`.
 3. Revisa el guion antes de gastar tiempo de render (lee el guion y calcula los resultados):
 
    ```bash
-   motor-video-fisica mi_problema.yaml --validar
+   motor-video-problemas mi_problema.yaml --validar
    ```
 
    Si aparece un error, cópialo al chat y pide que corrija el YAML.
 4. Mira un borrador rápido y, si está bien, el video final:
 
    ```bash
-   motor-video-fisica mi_problema.yaml --calidad borrador
-   motor-video-fisica mi_problema.yaml
+   motor-video-problemas mi_problema.yaml --calidad borrador
+   motor-video-problemas mi_problema.yaml
    ```
 
-**La física la revisa el docente.** La IA puede equivocarse en un signo o en una ley; el
+**El contenido lo revisa el docente.** La IA puede equivocarse en un signo o en una ley; el
 paso `--validar` muestra los resultados calculados para comprobarlos antes de publicar.
 
 ---

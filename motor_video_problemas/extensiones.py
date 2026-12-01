@@ -6,7 +6,7 @@ registra una función que reciba el ``Cuerpo`` y devuelva un mobject de Manim qu
 siga su posición, y pídela desde el YAML con ``figura:``::
 
     from manim import Circle, VGroup
-    from motor_video_fisica.extensiones import registrar_figura
+    from motor_video_problemas.extensiones import registrar_figura
 
     @registrar_figura("pelota")
     def pelota(cuerpo, rotulo, tam_rotulo):

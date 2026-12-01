@@ -15,7 +15,7 @@ Este módulo trae
   **reusan toda su sincronía** (plan con voz, ``al_decir``, informe de rótulos) y
   solo cambian las piezas visuales mientras dura ``construct``.
 
-Se renderiza con la línea de comandos ``motor-video-fisica``.
+Se renderiza con la línea de comandos ``motor-video-problemas``.
 
 Costos de render (medidos en la demo, ver la guía): la escena base redibuja
 todo en cada cuadro (el reloj del sistema tiene updater y va primero), así que
@@ -83,6 +83,8 @@ ESTILO_V2 = Estilo(
         "acel": MOVIMIENTO, "velocidad": MOVIMIENTO, "cinetica": MOVIMIENTO,
         "dato": NEUTRO,
         "resultante": ACENTO,
+        "entrada": CONTACTO, "salida": CAMPO, "perdida": DISIPACION, "cambio": MOVIMIENTO,
+        "incognita": ACENTO,
     },
     fuente=FUENTE_POR_DEFECTO,
 )
@@ -111,6 +113,7 @@ ROL_FAMILIA = {
     "friccion": "disipacion", "termica": "disipacion", "calor": "disipacion", "trabajo": "disipacion",
     "acel": "movimiento", "velocidad": "movimiento", "cinetica": "movimiento",
     "dato": "neutro",
+    "entrada": "contacto", "salida": "campo", "perdida": "disipacion", "cambio": "movimiento",
 }
 DIST_ACENTO = 34        # ΔE mínimo entre una familia y el acento del curso
 DIST_FAMILIAS = 40      # ΔE mínimo entre una alternativa y las otras familias
@@ -149,6 +152,7 @@ def estilo_curso(curso=None, etiqueta: str | None = None) -> EstiloCurso:
     fam = familias_para(acento)
     roles = {rol: fam[f] for rol, f in ROL_FAMILIA.items()}
     roles["resultante"] = acento
+    roles["incognita"] = acento
     suave = T.mezclar(texto, base, 0.42)
     return EstiloCurso(
         nombre=ESTILO_V2.nombre,            # "v2": las carpetas de salida y el QA no cambian

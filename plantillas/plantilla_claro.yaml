@@ -6,11 +6,11 @@
 #
 #   Etapa       Dónde va en este archivo           Qué se ve en el video
 #   ---------   --------------------------------   ------------------------------------------
-#   Comprender  titulo + enunciado + voz_enunciado  la pregunta-gancho y el sistema animado
+#   Comprender  titulo + enunciado + voz_enunciado  la pregunta-gancho y la pizarra, el gráfico o el sistema
 #   Listar      datos + resultados + chips          las fichas de arriba; la incógnita con «?»
 #   Analizar    pasos (simbólicos)                  la ley que vale y por qué, en símbolos
 #   Resolver    último paso (despeje) + sustitucion  el despeje con letras y luego los números
-#   Observar    resultado (voz)                     el número y lo que dice del sistema
+#   Observar    resultado (voz)                     el número y lo que significa
 #
 # Reglas que conviene respetar:
 #   * Números SOLO en 'sustitucion'. En los pasos, todo en símbolos.
@@ -21,7 +21,7 @@
 #   * El título es una pregunta que el espectador pueda apostar, no la respuesta.
 #
 # Esta plantilla es válida tal cual: renderízala con
-#   motor-video-fisica plantillas/plantilla_claro.yaml --calidad borrador
+#   motor-video-problemas plantillas/plantilla_claro.yaml --calidad borrador
 # y luego cámbiala por tu problema.
 # =============================================================================
 
@@ -51,7 +51,9 @@ resultados:
 
 chips: [m, F, g, a]               # todas las fichas: datos y la incógnita (hasta 8)
 
-sistema:                        # el sistema físico animado (ver README: tipos disponibles)
+# Sistema: para física, uno animado (este ejemplo). Para cualquier otra asignatura, borra
+# toda esta sección (pizarra por defecto) o usa tipo: pizarra o tipo: grafico (ver ejemplos 04-06).
+sistema:
   tipo: bloque_horizontal
   masa: m
   aceleracion: a

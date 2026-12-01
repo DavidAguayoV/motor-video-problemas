@@ -1,12 +1,12 @@
-"""Renderiza videos cortos de problemas de física (9:16) a partir de guiones YAML.
+"""Renderiza videos cortos de problemas resueltos de cualquier asignatura (9:16) a partir de guiones YAML.
 
 Ejemplos:
-    motor-video-fisica ejemplos/01_bloque_horizontal.yaml
-    motor-video-fisica ejemplos/01_bloque_horizontal.yaml --calidad borrador
-    motor-video-fisica ejemplos/                       # todos los .yaml de la carpeta
-    motor-video-fisica guion.yaml --validar            # revisa el guion sin renderizar
-    motor-video-fisica guion.yaml --color rojo --firma "@micuenta"
-    motor-video-fisica guion.yaml --sin-voz            # video mudo, sin conexión a internet
+    motor-video-problemas ejemplos/01_bloque_horizontal.yaml
+    motor-video-problemas ejemplos/01_bloque_horizontal.yaml --calidad borrador
+    motor-video-problemas ejemplos/                       # todos los .yaml de la carpeta
+    motor-video-problemas guion.yaml --validar            # revisa el guion sin renderizar
+    motor-video-problemas guion.yaml --color rojo --firma "@micuenta"
+    motor-video-problemas guion.yaml --sin-voz            # video mudo, sin conexión a internet
 
 Salida: <salida>/<id>.mp4 (borradores en <salida>/borrador/) y <id>.resumen.json al lado.
 """
@@ -37,8 +37,8 @@ def _cache_por_defecto() -> Path:
     if os.environ.get("MVF_CACHE"):
         return Path(os.environ["MVF_CACHE"])
     if sys.platform.startswith("win"):
-        return Path(os.environ.get("LOCALAPPDATA", Path.home())) / "motor-video-fisica"
-    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "motor-video-fisica"
+        return Path(os.environ.get("LOCALAPPDATA", Path.home())) / "motor-video-problemas"
+    return Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "motor-video-problemas"
 
 
 CALIDADES = {
@@ -132,7 +132,7 @@ def escribir_resumen(problema, escena, destino: Path, calidad: str,
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="motor-video-fisica", description=__doc__,
+    ap = argparse.ArgumentParser(prog="motor-video-problemas", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("rutas", nargs="+", help="archivos .yaml o carpetas")
     ap.add_argument("--calidad", default="alta", choices=list(CALIDADES))
