@@ -12,6 +12,9 @@ listo para el teléfono o para proyectar en clase.
 motor-video-fisica ejemplos/01_bloque_friccion.yaml
 ```
 
+El guion se escribe a mano o con **cualquier IA** (ver [Con cualquier IA, o sin IA](#con-cualquier-ia-o-sin-ia));
+el render es local y no necesita claves ni cuentas.
+
 Nació en el curso FIS093 «Introducción a la Física» del Bachillerato en Ingeniería de la
 Universidad Adolfo Ibáñez (Chile), para que el estudiante vea en el teléfono el **mismo
 procedimiento** que usa en la sala.
@@ -183,13 +186,54 @@ motor-video-fisica guion.yaml --extension mis_figuras.py
 
 ---
 
-## Con o sin inteligencia artificial
+## Con cualquier IA, o sin IA
 
-El motor **no necesita IA**: se escribe el guion a mano y se renderiza con un comando. Una IA
-puede ayudar a redactar y verificar el guion, que es texto corto. La ventaja de esta división
-es que todo lo pesado (fórmulas, animación, voz, subtítulos, video) lo hace el computador, en
-local: corregir un detalle es cambiar una línea del guion y volver a renderizar, sin
-regenerar el video entero.
+El motor **no depende de ninguna IA**. Lo que hace es leer un guion YAML y renderizarlo en tu
+computador. Ese guion se puede escribir de tres maneras, y el resultado es el mismo:
+
+| Cómo | Qué necesitas |
+|---|---|
+| **A mano** | Copiar [`plantillas/plantilla_claro.yaml`](plantillas/plantilla_claro.yaml) o un ejemplo y cambiar los datos |
+| **Con cualquier chat de IA** (ChatGPT, Gemini, Claude, Copilot, DeepSeek, un modelo local…) | Copiar y pegar; no hay que conectar nada |
+| **Con un asistente que trabaja en tu carpeta** (Claude Code, Codex, Gemini CLI, Copilot en VS Code…) | Pedirle que escriba el `.yaml` y que corra el comando |
+
+**Ninguna IA está instalada ni conectada al motor**: no hay claves de API ni cuentas. La IA solo
+escribe texto; todo lo pesado (fórmulas, animación, voz, subtítulos, video) lo hace el
+computador, en local, sin gastar tokens. Corregir un detalle es cambiar una línea del guion y
+volver a renderizar.
+
+### Paso a paso con un chat de IA
+
+1. Abre el chat que prefieras y pega este mensaje, seguido del contenido de
+   `plantillas/plantilla_claro.yaml` y de un ejemplo (por ejemplo `ejemplos/01_bloque_friccion.yaml`):
+
+   ```text
+   Escribe un guion YAML para el motor «motor-video-fisica», con exactamente la misma
+   estructura que la plantilla y el ejemplo que pego abajo. El problema es:
+   <enunciado del problema y, si lo tienes, su desarrollo>
+   Reglas: usa solo uno de los sistemas del ejemplo (bloque_horizontal, plano_inclinado,
+   atwood o mesa_polea); los resultados se calculan con expr:, nunca a mano; los pasos van
+   solo en símbolos y los números aparecen una sola vez, en sustitucion; la voz suma unas
+   150 palabras y se escribe como se pronuncia. Responde solo con el YAML.
+   ```
+
+2. Guarda la respuesta como `mi_problema.yaml`.
+3. Revisa el guion antes de gastar tiempo de render (lee el guion y calcula los resultados):
+
+   ```bash
+   motor-video-fisica mi_problema.yaml --validar
+   ```
+
+   Si aparece un error, cópialo al chat y pide que corrija el YAML.
+4. Mira un borrador rápido y, si está bien, el video final:
+
+   ```bash
+   motor-video-fisica mi_problema.yaml --calidad borrador
+   motor-video-fisica mi_problema.yaml
+   ```
+
+**La física la revisa el docente.** La IA puede equivocarse en un signo o en una ley; el
+paso `--validar` muestra los resultados calculados para comprobarlos antes de publicar.
 
 ---
 
