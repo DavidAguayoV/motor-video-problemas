@@ -269,6 +269,41 @@ volver a renderizar.
 **El contenido lo revisa el docente.** La IA puede equivocarse en un signo o en una ley; el
 paso `--validar` muestra los resultados calculados para comprobarlos antes de publicar.
 
+### Como skill: el flujo completo, escrito una vez
+
+La carpeta [`skill/motor-video-problemas/`](skill/motor-video-problemas) es un **skill**: el
+criterio del docente escrito una sola vez, para que la IA lo siga en cada video. Revisa el
+contenido, escribe el guion con el método CLARO, lo revisa, renderiza un borrador, lo
+revisa de nuevo y entrega el `.mp4`.
+
+| Archivo | Qué tiene |
+|---|---|
+| [`SKILL.md`](skill/motor-video-problemas/SKILL.md) | las etapas y las reglas (cada una salió de un video que salió mal) |
+| [`referencias/guion.md`](skill/motor-video-problemas/referencias/guion.md) | el guion campo por campo: datos, pasos, colores, sistemas, acciones |
+| [`referencias/revision.md`](skill/motor-video-problemas/referencias/revision.md) | cómo revisar el borrador antes de entregarlo |
+| [`scripts/revisar_guion.py`](skill/motor-video-problemas/scripts/revisar_guion.py) | revisa el guion sin renderizar: palabras, números fuera de lugar, título-pregunta, LaTeX en la voz |
+
+Cómo usarlo:
+
+- **Claude Code:** copiar la carpeta a `~/.claude/skills/motor-video-problemas/` (o a
+  `.claude/skills/` del proyecto) y pedir «hazme el video de este problema».
+- **Claude (web o escritorio):** comprimir la carpeta en un `.zip` y subirla en
+  *Configuración → Capacidades → Skills*.
+- **Otros asistentes que trabajan en tu carpeta** (Codex, Gemini CLI, Copilot en VS
+  Code…): el formato `SKILL.md` es abierto; si tu asistente no lo lee solo, pídele que
+  lea `skill/motor-video-problemas/SKILL.md` antes de empezar.
+- **Un chat sin acceso a tu carpeta** (ChatGPT, Gemini, Copilot): pega el contenido de
+  `SKILL.md` y de `referencias/guion.md` como instrucciones (un GPT personalizado, un Gem
+  o un agente de Copilot sirven para dejarlo guardado) y corre tú los comandos.
+
+```bash
+python skill/motor-video-problemas/scripts/revisar_guion.py mi_problema.yaml
+```
+
+Es el skill **general**. Hazlo tuyo: agrega en tu copia los colores de tus cursos, las
+constantes que usas, cómo nombras las cosas en clase. Cada vez que un video salga mal,
+escribe la corrección como regla nueva.
+
 ---
 
 ## Créditos
