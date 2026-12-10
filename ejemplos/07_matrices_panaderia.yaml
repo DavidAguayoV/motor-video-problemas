@@ -1,0 +1,85 @@
+# Ejemplo 7 — Matemática: producto de matrices (sistema 'matrices').
+# Guion del video "La ganancia de una panadería" (MATE 1). Cada casilla nombra un dato y
+# la matriz BA se calcula sola.
+
+id: ej07_matrices_panaderia
+nivel: MATEMÁTICA
+color: azul
+tema: Matrices · Modelación
+titulo: ¿Cuánto gana cada sucursal?
+
+enunciado: |
+  Una panadería envía pan integral y de centeno a las sucursales Norte, Centro y Sur. $a_{ij}$:
+  unidades del tipo $i$ enviadas a la sucursal $j$. $b_{1i}$: ganancia en pesos por unidad del
+  tipo $i$. Calcule $BA$ y explique qué representa cada entrada.
+voz_enunciado: >
+  ¿Cuánto gana cada sucursal? Una panadería artesanal produce pan integral y pan de centeno,
+  distribuidos a las sucursales Norte, Centro y Sur. El número de unidades del tipo i enviadas a
+  la sucursal jota es la entrada a i jota de la matriz A. La ganancia en pesos por unidad del
+  tipo i está en la matriz bé. Calcule el producto bé por A y explique qué representa cada entrada.
+
+datos:
+  b1:  {valor: "80", tex: 'b_{11}'}
+  b2:  {valor: "110", tex: 'b_{12}'}
+  a11: {valor: "200"}
+  a12: {valor: "180"}
+  a13: {valor: "150"}
+  a21: {valor: "120"}
+  a22: {valor: "220"}
+  a23: {valor: "160"}
+  tp:  {valor: "10"}      # segundos que dura el producto en pantalla...
+  t1:  {valor: "7"}       # ...y los de la primera entrada, que la voz explica con calma
+
+resultados:
+  c1: {expr: b1*a11 + b2*a21, cifras: 5, incognita: false}
+  c2: {expr: b1*a12 + b2*a22, cifras: 5, incognita: false}
+  c3: {expr: b1*a13 + b2*a23, cifras: 5, incognita: false}
+
+chips: [b1, b2]
+
+sistema:
+  tipo: matrices
+  matrices:
+    B:  {filas: [[b1, b2]], rot_cols: [Integral, Centeno]}
+    A:
+      filas: [[a11, a12, a13], [a21, a22, a23]]
+      rot_filas: [Integral, Centeno]
+      rot_cols: [Norte, Centro, Sur]
+    BA: {producto: [B, A], generico: c, rot_cols: [Norte, Centro, Sur]}
+  enunciado:
+    - {mostrar: [['B =', 'B'], ['A =', 'A']]}
+
+simbolos_voz: {"jota": "j", "bé": "B", "a i jota": "aᵢⱼ"}
+
+pasos:
+  - titulo: Los tamaños
+    eq: 'B_{1\times 2}\cdot A_{2\times 3} = (BA)_{1\times 3}'
+    sistema: [{mostrar: [['B', 'A']]}]
+    voz: >
+      Bé es de uno por dos y A es de dos por tres, así que el producto bé por A existe y es de
+      uno por tres.
+
+  - titulo: El producto, fila por columna
+    eq: '\col{incognita}{c_{1j}} = \col{peso}{b_{11}\,a_{1j}} + \col{normal}{b_{12}\,a_{2j}}'
+    sistema:
+      - {mostrar: {lineas: [['B', 'A'], ['=', 'BA']], vacias: [BA]}}
+      - {producto: {a: B, b: A, c: BA, t: tp, primera: t1}, al_decir: primera}
+    voz: >
+      La primera entrada combina la única fila de bé con la primera columna de A: ochenta por
+      doscientos, más ciento diez por ciento veinte, que da veintinueve mil doscientos. Las demás
+      se calculan igual.
+
+sustitucion:
+  titulo: Qué representa cada entrada
+  eq: '\text{unidades}\cdot\frac{\text{ganancia}}{\text{unidad}} = \text{ganancia}'
+  sistema:
+    - {mostrar: [['BA']]}
+    - {marcar: {BA: [[1, 1], [1, 2], [1, 3]], rol: resultante}, al_decir: sucursal}
+  voz: >
+    Cada entrada es la ganancia total en pesos de una sucursal, sumando los dos tipos de pan.
+
+resultado:
+  eq: 'BA = \begin{bmatrix} [[c1:n]] & [[c2:n]] & [[c3:n]] \end{bmatrix}'
+  voz: >
+    Son veintinueve mil doscientos en Norte, treinta y ocho mil seiscientos en Centro y
+    veintinueve mil seiscientos en Sur.

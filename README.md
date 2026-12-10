@@ -14,6 +14,7 @@ entrega un `.mp4` listo para el teléfono o para proyectar en clase.
 motor-video-problemas ejemplos/06_nota_examen.yaml        # cualquier ramo: ¿qué nota necesito?
 motor-video-problemas ejemplos/04_interes_compuesto.yaml  # economía, con un gráfico
 motor-video-problemas ejemplos/01_bloque_friccion.yaml    # física, con un sistema animado
+motor-video-problemas ejemplos/09_polares_cardioide.yaml  # cálculo: área en coordenadas polares
 ```
 
 El guion se escribe a mano o con **cualquier IA** (ver [Con cualquier IA, o sin IA](#con-cualquier-ia-o-sin-ia));
@@ -23,7 +24,7 @@ Está pensado para **programas de bachillerato y cursos de primer año de cualqu
 que el estudiante vea en el teléfono el **mismo procedimiento** que usa en la sala, en
 cualquier ramo. Nació en el curso FIS093 «Introducción a la Física» del Bachillerato en
 Ingeniería de la Universidad Adolfo Ibáñez (Chile); por eso trae también sistemas animados de
-física.
+física, y además de matemática: matrices, coordenadas polares y sólidos de revolución.
 
 > Antes se llamaba `motor-video-fisica`. El enlace antiguo redirige aquí y el comando
 > `motor-video-fisica` sigue funcionando.
@@ -138,6 +139,10 @@ Los ejemplos de [`ejemplos/`](ejemplos) están comentados:
 | `01_bloque_friccion.yaml` | Física | `bloque_horizontal` | Segunda ley con fricción; bloque translúcido sin fricción para comparar |
 | `02_plano_inclinado.yaml` | Física | `plano_inclinado` | Ejes inclinados, componentes del peso, la masa se cancela |
 | `03_mesa_polea.yaml` | Física | `mesa_polea` | Dos cuerpos, una cuerda; la tensión se cancela al sumar |
+| `07_matrices_panaderia.yaml` | Matemática | `matrices` | Producto de matrices, fila por columna, con rótulos |
+| `08_volumen_revolucion.yaml` | Cálculo | `volumen_revolucion` | La región gira, se forma el sólido y los discos se suman |
+| `09_polares_cardioide.yaml` | Cálculo | `polares` | Área entre una cardioide y una circunferencia, sector por sector |
+| `10_matrices_inversa.yaml` | Matemática | `matrices` | Determinante e inversa de una matriz con parámetro |
 
 Lo esencial:
 
@@ -183,6 +188,30 @@ En el resultado, la pizarra revela sola las tarjetas con «?» y el gráfico mar
 
 Acciones de los sistemas de física: `fuerzas`, `dcl`, `resaltar`, `atenuar`, `restaurar`,
 `ocultar`, `ejes`, `mover`.
+
+**De matemática** (matrices, cálculo integral y coordenadas polares):
+
+| `tipo` | Parámetros principales | Acciones |
+|---|---|---|
+| `matrices` | `matrices` (`filas` o un cálculo: `producto`, `suma`, `resta`, `escalar`, `transpuesta`, `potencia`, `identidad`, `inversa`, `intercambiada`, `evaluar`), `rot_filas`, `rot_cols` | `mostrar`, `llenar`, `producto`, `transponer`, `determinante`, `inversa`, `marcar`, `nota`, `resaltar`, `limpiar` |
+| `volumen_revolucion` | `eje` (`horizontal`/`vertical`), `eje_en`, `metodo` (`discos`/`cascarones`), `curva`, `piso`, `desde`, `hasta`, `volumen` | `region`, `girar_solido`, `elemento`, `recorrer`, `laminas`, `mirar`, `pulsar`, `ocultar` |
+| `polares` | `curvas`, `region`, `sector`, `sectores`, `r_negativo`, `area` | `ejes`, `trazar`, `sombrear`, `sector`, `sectores`, `arco`, `rayo`, `pulsar`, `ocultar` |
+
+Al generar el video, el motor comprueba la matemática: `volumen:` y `area:` se comparan con lo
+que él calcula, y en `determinante`, `vale:` se compara con el determinante. Si no coinciden,
+avisa y no genera el video. Las matrices definidas con un cálculo se calculan solas, con
+números o con letras (usando SymPy).
+
+A tener en cuenta:
+
+- En las curvas de `polares` y `volumen_revolucion`, seno y coseno van en **radianes** (en
+  `resultados` van en grados).
+- Si una letra de una matriz es también el nombre de un dato, el motor usa el valor del dato.
+- La animación `determinante` llega hasta 3×3 y la de `inversa` es para 2×2; las matrices
+  mayores se calculan y se muestran con `llenar`.
+
+Los parámetros y acciones de cada uno están explicados al inicio de su archivo, en
+[`motor_video_problemas/sistemas/`](motor_video_problemas/sistemas).
 
 ### Agregar sistemas o figuras propias
 
@@ -316,6 +345,7 @@ escribe la corrección como regla nueva.
   del apunte de dinámica de FIS101 de la Universidad Adolfo Ibáñez.
 - **[edge-tts](https://github.com/rany2/edge-tts)** para la narración y
   **[num2words](https://github.com/savoirfairelinux/num2words)** para leer los números.
+- **[SymPy](https://www.sympy.org/)** para el cálculo simbólico de las matrices.
 - Desarrollado en la **Universidad Adolfo Ibáñez**, Bachillerato en Ingeniería, por
   **David Aguayo Vera** y **Gladys Farias**.
 
