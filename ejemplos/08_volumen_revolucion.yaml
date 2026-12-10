@@ -1,0 +1,80 @@
+# Ejemplo 8 — Cálculo: volumen por discos (sistema 'volumen_revolucion').
+# Guion del video "La región que se convierte en sólido" (Cálculo Integral).
+# 'volumen: V' hace que el motor compruebe el resultado antes de renderizar.
+
+id: ej08_volumen_revolucion
+nivel: CÁLCULO
+color: azul
+tema: Cálculo integral · Sólidos de revolución
+titulo: ¿Qué sólido genera la región?
+
+enunciado: |
+  Considere la región $R$ acotada por $y=\sqrt{x}$, $y=0$ y $x=[[b]]$. Calcule el volumen del
+  sólido que se obtiene al hacer girar $R$ en torno al eje $x$.
+voz_enunciado: >
+  ¿Qué sólido genera la región? Considere la región acotada por la curva igriega igual a raíz de
+  equis, el eje equis y la recta equis igual a cuatro. Calcule el volumen del sólido que se
+  obtiene al hacerla girar en torno al eje equis.
+
+datos:
+  a: {valor: "0"}
+  b: {valor: "4"}
+  n: {valor: "16"}        # discos que se apilan en pantalla
+
+resultados:
+  m: {expr: b**2/2, cifras: 1, incognita: false}
+  V: {expr: pi*b**2/2, cifras: 3}
+
+chips: [a, b, V]
+
+sistema:
+  tipo: volumen_revolucion
+  eje: horizontal
+  metodo: discos
+  curva: 'sqrt(x)'
+  tex: 'y=\sqrt{x}'
+  desde: a
+  hasta: b
+  laminas: n
+  volumen: V
+  enunciado:
+    - {region: ~, al_decir: región}
+
+simbolos_voz: {"igriega": "y", "equis": "x"}
+
+pasos:
+  - titulo: La hacemos girar
+    eq: '\text{Una vuelta completa en torno al eje } x'
+    sistema: [{girar_solido: ~, al_decir: girar}]
+    voz: >
+      Al hacerla girar en torno al eje equis, una vuelta completa, se forma el sólido de
+      revolución.
+
+  - titulo: Cada corte es un disco
+    eq: 'A(x) = \pi\,\col{acel}{r}^{2} = \pi\left(\sqrt{x}\right)^{2} = \pi x'
+    sistema:
+      - {elemento: ~, al_decir: disco}
+      - {recorrer: ~, al_decir: radio}
+    voz: >
+      Si cortamos en forma perpendicular al eje de giro, cada corte es un disco. Su radio es la
+      distancia del eje a la curva, es decir, raíz de equis. El área del disco es pi por el radio
+      al cuadrado: pi por equis.
+
+  - titulo: Sumamos los discos
+    eq: '\col{incognita}{V} = \int_{a}^{b} A(x)\,dx = \pi\int_{a}^{b} x\,dx = \pi\left[\frac{x^{2}}{2}\right]_{a}^{b}'
+    sistema: [{laminas: ~, al_decir: apilamos}]
+    voz: >
+      Apilamos todos los discos, desde cero hasta cuatro, y los sumamos: eso es integrar el área
+      de la sección. La antiderivada de equis es equis al cuadrado sobre dos.
+
+sustitucion:
+  titulo: Reemplazamos
+  eq: 'V = \pi\left(\frac{[[b:n]]^{2}}{2} - \frac{[[a:n]]^{2}}{2}\right)'
+  voz: >
+    Cuatro al cuadrado es dieciséis; dividido en dos, ocho.
+
+resultado:
+  eq: '\col{incognita}{V} = [[m:n]]\,\pi \approx [[V:n]]'
+  voz: >
+    El volumen es ocho pi, aproximadamente veinticinco coma uno unidades cúbicas. La misma región,
+    girada en torno a otro eje, da un volumen distinto.

@@ -97,7 +97,9 @@ aprendida de un video que salió mal:
 Sistema: si no es física, sin sección `sistema:` (pizarra con una tarjeta por dato),
 `tipo: pizarra` (tarjetas y flechas) o `tipo: grafico` (curvas y puntos). Los sistemas
 de física (`bloque_horizontal`, `plano_inclinado`, `atwood`, `mesa_polea`) muestran
-fuerzas y movimiento. Detalles en `referencias/guion.md`.
+fuerzas y movimiento. En matemática: `matrices` (operaciones, determinante, inversa),
+`polares` (curvas y áreas en coordenadas polares) y `volumen_revolucion` (sólidos de
+revolución). Detalles en `referencias/guion.md`.
 
 ### Etapa 3 — Revisión del guion. Nunca renderizar sin esto
 

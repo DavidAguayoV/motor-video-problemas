@@ -7,5 +7,5 @@ sustitución numérica y el resultado. El motor calcula los resultados, narra el
 from .config import ErrorConfig, Problema, cargar_problema
 from .tiempos import planificar
 
-__version__ = "0.1.0"
+__version__ = "0.3.0"
 __all__ = ["ErrorConfig", "Problema", "cargar_problema", "planificar", "__version__"]

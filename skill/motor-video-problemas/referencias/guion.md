@@ -96,6 +96,9 @@ ocurre al empezar el paso.
 | `pizarra` | `mostrar`, `revelar`, `resaltar`, `atenuar`, `restaurar`, `ocultar` |
 | `grafico` | `trazar`, `punto`, `mostrar`, `resaltar`, `atenuar`, `ocultar` |
 | física | `fuerzas`, `dcl`, `resaltar`, `atenuar`, `restaurar`, `ocultar`, `ejes`, `mover` |
+| `matrices` | `mostrar`, `llenar`, `producto`, `transponer`, `determinante`, `inversa`, `marcar`, `nota`, `resaltar`, `limpiar` |
+| `volumen_revolucion` | `region`, `girar_solido`, `elemento`, `recorrer`, `laminas`, `mirar`, `pulsar`, `ocultar` |
+| `polares` | `ejes`, `trazar`, `sombrear`, `sector`, `sectores`, `arco`, `rayo`, `pulsar`, `ocultar` |
 
 ## Sistemas
 
@@ -143,6 +146,57 @@ La variable de las curvas es `x`; los límites pueden ser claves de datos.
 
 En el plano inclinado, las direcciones son `baja_plano`, `sube_plano`, `normal_plano`,
 `contra_plano`.
+
+**`matrices`** — producto, transpuesta, determinante e inversa, con números o letras
+(`ejemplos/07` y `10`). Cada casilla nombra un dato o es LaTeX:
+
+```yaml
+sistema:
+  tipo: matrices
+  matrices:
+    B:  {filas: [[b1, b2]]}
+    A:  {filas: [[a11, a12], [a21, a22]]}
+    BA: {producto: [B, A], generico: c}
+  enunciado:
+    - {mostrar: [['B =', 'B'], ['A =', 'A']]}
+```
+
+En un paso: `{mostrar: {lineas: [['B', 'A'], ['=', 'BA']], vacias: [BA]}}` y después
+`{producto: {a: B, b: A, c: BA}, al_decir: primera}`.
+
+**`volumen_revolucion`** — discos, arandelas o cascarones (`ejemplos/08`). La curva va en
+`x` o en `y` según el eje y el método (ver el inicio de `sistemas/volumen_revolucion.py`):
+
+```yaml
+sistema:
+  tipo: volumen_revolucion
+  eje: horizontal          # o vertical
+  metodo: discos           # o cascarones
+  curva: 'sqrt(x)'
+  desde: a
+  hasta: b
+  volumen: V               # el motor comprueba que V sea el volumen
+  enunciado:
+    - {region: ~, al_decir: región}
+```
+
+**`polares`** — curvas `r = f(t)` y áreas (`ejemplos/09`):
+
+```yaml
+sistema:
+  tipo: polares
+  curvas:
+    - {id: k, expr: '1 + cos(t)', rol: normal, tex: 'r=1+\cos\theta'}
+  region:
+    - {desde: t0, hasta: t1, ext: k}     # t0 y t1 son claves de datos o resultados
+  area: A                                # el motor comprueba que A sea el área
+  enunciado:
+    - {trazar: [k], al_decir: cardioide}
+```
+
+En estos dos sistemas los ángulos de las curvas van en **radianes** (en `resultados`,
+`sen` y `cos` van en grados). La explicación completa de cada parámetro está al inicio de
+su archivo en `motor_video_problemas/sistemas/`.
 
 ## Errores frecuentes de `--validar`
 

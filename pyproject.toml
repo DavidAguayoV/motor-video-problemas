@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "motor-video-problemas"
-version = "0.2.0"
+version = "0.3.0"
 description = "Videos cortos (9:16) de problemas resueltos de cualquier asignatura (física, química, economía, matemática...) con Manim, narración y subtítulos, a partir de un guion YAML."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -27,6 +27,7 @@ dependencies = [
     "numpy>=1.26",
     "edge-tts>=6.1",      # narración en línea, queda en caché
     "num2words>=0.5",     # números escritos con palabras para la voz
+    "sympy>=1.12",        # cálculo con letras en el sistema 'matrices'
 ]
 
 [project.scripts]

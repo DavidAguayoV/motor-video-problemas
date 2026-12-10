@@ -1,0 +1,91 @@
+# Ejemplo 9 — Cálculo: área en coordenadas polares (sistema 'polares').
+# Guion del video "Antes manda una, después manda la otra" (Cálculo Integral).
+# 'area: A' hace que el motor compruebe el resultado antes de renderizar.
+
+id: ej09_polares_cardioide
+nivel: CÁLCULO
+color: azul
+tema: Cálculo integral · Coordenadas polares
+titulo: ¿Qué curva limita la región?
+
+enunciado: |
+  Calcule el área de la región del plano interior a la circunferencia $r=1$ y a la cardioide
+  $r=1+\cos\theta$.
+voz_enunciado: >
+  ¿Qué curva limita la región? Calcule el área de la región del plano que es interior a la
+  circunferencia erre igual a uno y a la cardioide erre igual a uno más coseno de teta.
+
+datos:
+  rc: {valor: "1"}
+
+resultados:
+  t0: {expr: 0*pi,   incognita: false}
+  t1: {expr: pi/2,   incognita: false}
+  t2: {expr: pi,     incognita: false}
+  t3: {expr: 3*pi/2, incognita: false}
+  t4: {expr: 2*pi,   incognita: false}
+  ts: {expr: 11*pi/18, incognita: false}
+  A:  {expr: 5*pi/4 - 2, cifras: 3}
+
+chips: [A]
+
+sistema:
+  tipo: polares
+  curvas:
+    - {id: k, expr: '1 + cos(t)', rol: normal,   tex: 'r=1+\cos\theta'}
+    - {id: c, expr: 'rc',         rol: friccion, tex: 'r=1'}
+  # en cada tramo limita la curva más cercana al polo; cambia en pi/2 y en 3pi/2
+  region:
+    - {desde: t0, hasta: t1, ext: c}
+    - {desde: t1, hasta: t2, ext: k}
+    - {desde: t2, hasta: t3, ext: k}
+    - {desde: t3, hasta: t4, ext: c}
+  sector: ts
+  area: A
+  enunciado:
+    - {trazar: [c], al_decir: circunferencia}
+    - {trazar: [k], al_decir: cardioide}
+
+simbolos_voz: {"erre": "r", "teta": "θ", "a uno": "a uno"}
+
+pasos:
+  - titulo: Dónde se cruzan
+    eq: '1+\cos\theta = 1 \;\Rightarrow\; \cos\theta = 0 \;\Rightarrow\; \theta = \tfrac{\pi}{2},\ \tfrac{3\pi}{2}'
+    sistema: [{rayo: [t1, t3], al_decir: cruzan}]
+    voz: >
+      Primero, dónde se cruzan las dos curvas. Igualamos los radios: coseno de teta igual a cero,
+      es decir, teta igual a pi medios o a tres pi medios.
+
+  - titulo: El cruce parte la integral
+    eq: '\theta<\tfrac{\pi}{2}:\ \text{circunferencia} \qquad \theta>\tfrac{\pi}{2}:\ \text{cardioide}'
+    sistema: [{sombrear: ~, al_decir: frontera}]
+    voz: >
+      El cruce parte la integral en dos. Antes de pi medios, la frontera de la región es la
+      circunferencia, porque está más cerca del polo. Después, es la cardioide.
+
+  - titulo: Usamos la simetría
+    eq: '\col{incognita}{A} = 2\left(\frac{1}{2}\int_{0}^{\pi/2}\! 1^{2}\,d\theta + \frac{1}{2}\int_{\pi/2}^{\pi}\!(1+\cos\theta)^{2}\,d\theta\right)'
+    sistema: [{sector: ~, al_decir: sector}, {sectores: ~, al_decir: simétricas}]
+    voz: >
+      Cada sector delgado aporta un medio del radio al cuadrado por el ángulo. Como las curvas son
+      simétricas respecto del eje polar, calculamos la mitad de arriba y la duplicamos.
+
+  - titulo: Calculamos cada tramo
+    eq: '\frac{1}{2}\int_{0}^{\pi/2}\! 1\,d\theta = \frac{\pi}{4} \qquad \frac{1}{2}\int_{\pi/2}^{\pi}\!(1+\cos\theta)^{2}\,d\theta = \frac{3\pi}{8}-1'
+    voz: >
+      El primer tramo es un cuarto de círculo de radio uno: pi cuartos. En el segundo,
+      desarrollamos el cuadrado y reducimos el grado del coseno al cuadrado: resulta tres pi
+      octavos menos uno.
+
+sustitucion:
+  titulo: Evaluamos
+  eq: 'A = 2\left(\frac{\pi}{4} + \frac{3\pi}{8} - 1\right)'
+  voz: >
+    Sumamos ambos tramos y duplicamos.
+
+resultado:
+  eq: '\col{incognita}{A} = \tfrac{5\pi}{4} - 2 \approx [[A:n]]'
+  sistema: [{ocultar: [sectores]}]
+  voz: >
+    El área es cinco pi cuartos menos dos, aproximadamente uno coma noventa y tres. Cuando dos
+    curvas se cruzan, el cruce indica dónde dividir la integral.
